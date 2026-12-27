@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Forecasting demand lesson</title>
+<meta name="description" content="A ScottBlocks lesson: forecast chair sales in four ways, test them on the same eight quarters, and choose one.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="lesson">
+<header class="top"><b>ScottBlocks</b><a href="index.html">Overview</a><a href="first-blocks.html">Warm-up</a></header>
+
+<section class="band desk">
+<h1>Forecasting demand</h1>
+<p class="lead">How many chairs will sell next quarter? You will forecast in four ways, test them all on the same eight quarters, and choose one. If ScottBlocks is new to you, do the <a href="first-blocks.html">warm-up</a> first.</p>
+<p class="go"><a href="app/index.html" target="_blank">Open ScottBlocks in a new tab</a><a href="data/Demand.csv" download>Download Demand.csv</a></p>
+<p>Each forecast may use only what was known at the time. That is what makes the test fair.</p>
+</section>
+
+<section class="band">
+<ol class="steps">
+<li><div><h3>Bring in the demand</h3><p>Choose <b>File</b>, then <b>New blank</b>. Then choose <b>File</b>, <b>Import a file…</b>, and pick the <b>Demand.csv</b> you downloaded.</p>
+<p class="see">A block called <b>Demand</b> with 20 rows: five years of quarters, numbered 1 to 20.</p></div></li>
+
+<li><div><h3>Look at it first</h3><p>Choose <b>Block</b> and drag a box on an empty place. Name it <code>Compare</code>, type this in the <b>=</b> box, and press Enter:</p>
+<pre><code>Demand[Units]</code></pre>
+<p>Choose <b>Graph</b> and click the title of Compare. Click the title of the graph, and set <b>Style</b> to <b>Line</b>.</p>
+<p class="see">The first row is Year 1 Q1: 319, and the last is Year 5 Q4: 709. Sales climb a little each year, and jump every fourth quarter.</p>
+<figure><img src="pictures/forecast-season.png" width="1240" height="960" alt="The Compare block, and a line graph of 20 quarters that rises over time and peaks every fourth quarter."></figure>
+<p class="stuck">If the block you had before changes instead, your drag didn’t make a new one. Choose <b>Undo</b> until it is back, and start the drag on the dots, away from other blocks.</p></div></li>
+
+<li><div><h3>Forecast 1: repeat the last quarter</h3><p>Make another block the same way. If you run out of room, scroll, or move a block by dragging its title. Name it <code>Last quarter</code>:</p>
+<pre><code>LOOKUP(Demand[Quarter] - 1, Demand[Quarter], Demand[Units])</code></pre>
+<p>For each row, it finds the quarter before and gives that quarter’s units.</p>
+<p class="see">Year 1 Q2: 319, and so on to Year 5 Q4: 485. The first row says "no 0 in Demand", because nothing came before it. ScottBlocks shows the gap and doesn’t count it as zero.</p></div></li>
+
+<li><div><h3>Forecast 2: smoothing</h3><p>Smoothing moves the last forecast part of the way toward what really sold. Alpha says how far.</p>
+<p>Make a small block, one cell in size. Name it <code>Alpha</code>, and type <code>0.5</code> in its cell. Click its title, then choose <b>Add slider</b>. Then make a block named <code>Smoothing</code>:</p>
+<pre><code>IF(Demand[Quarter] = 2, Last quarter, Alpha * Last quarter + (1 - Alpha) * Previous)</code></pre>
+<p><code>Previous</code> is the answer in the row above.</p>
+<p class="see">Year 1 Q3: 372, and so on to Year 5 Q4: 507.1.</p>
+<p class="stuck">If <b>Add slider</b> isn’t there, the block has more than one cell. Drag its red corner until one is left.</p></div></li>
+
+<li><div><h3>Forecast 3: the same quarter last year</h3><p>Make a block named <code>Last year</code>:</p>
+<pre><code>LOOKUP(Demand[Quarter] - 4, Demand[Quarter], Demand[Units])</code></pre>
+<p class="see">Year 2 Q1: 319, and so on to Year 5 Q4: 625.</p></div></li>
+
+<li><div><h3>Forecast 4: last year, with growth</h3><p>Sales grow, so last year’s number is usually low. Make three blocks. First, <code>Year totals</code>:</p>
+<pre><code>SUMBY(Demand[Units], Demand[Year])</code></pre>
+<p>Then <code>Growth</code>, which divides year 3 by year 2:</p>
+<pre><code>Year totals[3] / Year totals[2]</code></pre>
+<p>Then <code>With growth</code>:</p>
+<pre><code>Last year * Growth</code></pre>
+<p class="see">Year 2: 1,764, and Year 3: 1,927. That makes Growth 1.09. With growth ends at Year 5 Q4: 682.75.</p>
+<p>Growth uses only years 2 and 3, because years 4 and 5 are the test.</p></div></li>
+
+<li><div><h3>Put the forecasts side by side</h3><p>Make a block named <code>Forecasts</code>:</p>
+<pre><code>IF(Col = 1, Last quarter, IF(Col = 2, Smoothing, IF(Col = 3, Last year, With growth)))</code></pre>
+<p>It shows one column so far. Click its title and open <b>Labels &amp; options</b>. Turn on <b>Column labels</b>, and set <b>Columns</b> to <code>4</code>. Then type the headings across the top: <code>Last quarter</code>, <code>Smoothing</code>, <code>Last year</code> and <code>With growth</code>.</p>
+<p class="see">The last row, Year 5 Q4, reads 485, 507.1, 625 and 682.75. That quarter really sold 709.</p></div></li>
+
+<li><div><h3>Score them</h3><p>Make a block named <code>Miss</code>. It says how far off each forecast was, in quarters 13 to 20 only:</p>
+<pre><code>IF(Demand[Quarter] &gt; 12, ABS(Forecasts - Demand[Units]))</code></pre>
+<p>Click its title, open <b>Labels &amp; options</b>, and set <b>Bottom edge</b> to <b>Average</b>.</p>
+<p class="see">The average misses are 111.63, 75.85, 37.13 and 18.76 chairs. Last year with growth wins.</p>
+<p>The red marks say that each average leaves out 12 cells. Those are the 12 quarters before the test, so that is what you want here.</p>
+<figure><img src="pictures/forecast-miss.png" width="540" height="676" alt="The Miss block. Its bottom edge gives the average miss of each of the four forecasts."></figure></div></li>
+
+<li><div><h3>Give smoothing a chance</h3><p>Drag the Alpha slider and watch the average under Smoothing. Then type <code>0.2</code> in Alpha.</p>
+<p class="see">At 0.2, the miss falls from 75.85 to 64.9. No Alpha gets it below 64.</p></div></li>
+
+<li><div><h3>See why</h3><p>Click the title of Compare, change its formula to this, and press Enter:</p>
+<pre><code>IF(Col = 1, Demand[Units], IF(Col = 2, Smoothing, With growth))</code></pre>
+<p>As before, turn on <b>Column labels</b>, set <b>Columns</b> to <code>3</code>, and type the headings <code>Actual</code>, <code>Smoothing</code> and <code>With growth</code>. Then click the title of the graph and turn off <b>Include zero</b>.</p>
+<p class="see">Smoothing runs through the middle and misses every peak. With growth follows the season.</p>
+<figure><img src="pictures/forecast-lines.png" width="408" height="268" alt="A line graph. Actual sales and the With growth forecast rise and fall together, while Smoothing climbs slowly between them."></figure></div></li>
+
+<li><div><h3>Forecast the next quarter</h3><p>The next quarter is number 21, so the same quarter last year was 17. Make a block named <code>Next quarter</code>:</p>
+<pre><code>LOOKUP(17, Demand[Quarter], Demand[Units]) * Growth</code></pre>
+<p class="see">Next quarter 540.74, or about 541 chairs.</p>
+<p>To see the whole dataflow, choose <b>Arrange</b>, then <b>Organize by flow</b>.</p>
+<figure><a href="pictures/forecast-flow.png"><img src="pictures/forecast-flow.png" width="1058" height="708" alt="The finished blocks laid out from left to right: demand, the four forecasts, their scores and the graph."></a></figure></div></li>
+
+<li><div><h3>Keep your work</h3><p>Choose <b>File</b>, then <b>Download ScottBlocks file</b>. You can hand that file in, or open it later on any computer.</p></div></li>
+</ol>
+</section>
+
+<section class="band desk"><div class="ask"><h2>Questions to assign</h2>
+<ol style="margin-top:14px;padding-left:24px"><li>Repeating last year’s number was too low in all eight test quarters. Why? How much of that did Growth fix?</li>
+<li>You chose Alpha by looking at the test quarters. Why is that a kind of peeking, and how could you choose it fairly?</li>
+<li>What could happen in the business that would make 541 a bad forecast? Would any of the four methods notice?</li></ol></div>
+<p style="margin-top:28px">The app has a fuller version with a fifth method, a four-quarter average. Choose <b>File</b>, <b>Examples library</b>, then <b>Comparing forecasts</b>.</p>
+<p><a href="bill-of-materials.html">Next: Bill of materials</a></p></section>
+</body></html>

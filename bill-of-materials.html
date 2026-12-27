@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bill of materials lesson</title>
+<meta name="description" content="A ScottBlocks lesson: turn orders for desks and bookcases into a purchase order for boards, screws and runners, one level at a time.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="lesson">
+<header class="top"><b>ScottBlocks</b><a href="index.html">Overview</a><a href="first-blocks.html">Warm-up</a></header>
+
+<section class="band desk">
+<h1>Bill of materials</h1>
+<p class="lead">Ten desks and four bookcases are on order. You will work out every part they need, and what to buy. If ScottBlocks is new to you, do the <a href="first-blocks.html">warm-up</a> first.</p>
+<p class="go"><a href="app/index.html" target="_blank">Open ScottBlocks in a new tab</a><a href="data/BOM.csv" download>Download BOM.csv</a></p>
+<p>A <b>bill of materials</b> lists the parts that go straight into each thing. A desk needs two drawers, a drawer needs a front, and a front needs a board. So you work down it one level at a time.</p>
+</section>
+
+<section class="band">
+<ol class="steps">
+<li><div><h3>Bring in the bill of materials</h3><p>Choose <b>File</b>, then <b>New blank</b>. Then choose <b>File</b>, <b>Import a file…</b>, and pick the <b>BOM.csv</b> you downloaded.</p>
+<p class="see">A block called <b>BOM</b> with 15 rows. The first says that each Desk needs 1 Top.</p></div></li>
+
+<li><div><h3>Add the orders</h3><p>Copy this table, click an empty place in the workspace, and paste.</p>
+<table id="orders"><tr><th></th><th>Orders</th></tr><tr><td>Desk</td><td>10</td></tr><tr><td>Bookcase</td><td>4</td></tr></table>
+<p><button data-copy="orders">Copy orders</button></p>
+<p class="see">A block called <b>Orders</b>.</p></div></li>
+
+<li><div><h3>Level 1: parts of desks and bookcases</h3><p>Choose <b>Block</b> and drag a box on an empty place. Name it <code>Level 1</code>, type this in the <b>=</b> box, and press Enter:</p>
+<pre><code>SUMBY(BOM[Quantity] * IFMISSING(LOOKUP(BOM[Parent], Orders), 0), BOM[Part])</code></pre>
+<p>Read it from the inside out. For each row of BOM, look up how many of the parent are ordered. If the parent isn’t ordered, use 0, because here missing really does mean none. Multiply by the quantity, and add up the rows for each part.</p>
+<p class="see">Top 10, Leg 40, Drawer 20, Screw 240, Shelf 20 and Side 8. The rest are 0.</p>
+<p class="stuck">If the block you had before changes instead, your drag didn’t make a new one. Choose <b>Undo</b> until it is back, and start the drag on the dots, away from other blocks.</p></div></li>
+
+<li><div><h3>Level 2: parts of those parts</h3><p>Make a block named <code>Level 2</code>. The formula is the same, but it looks in Level 1 where the last one looked in Orders:</p>
+<pre><code>SUMBY(BOM[Quantity] * IFMISSING(LOOKUP(BOM[Parent], Level 1), 0), BOM[Part])</code></pre>
+<p class="see">Screw 160, Front 20, Runner 40 and Board 66. These screws go inside the drawers.</p></div></li>
+
+<li><div><h3>Level 3</h3><p>Make a block named <code>Level 3</code>:</p>
+<pre><code>SUMBY(BOM[Quantity] * IFMISSING(LOOKUP(BOM[Parent], Level 2), 0), BOM[Part])</code></pre>
+<p class="see">Board 20 and Knob 20, for the drawer fronts.</p></div></li>
+
+<li><div><h3>Check that three levels are enough</h3><p>Make a small block named <code>Left over</code>. It counts any parts that a fourth level would add:</p>
+<pre><code>SUM(BOM[Quantity] * IFMISSING(LOOKUP(BOM[Parent], Level 3), 0))</code></pre>
+<p class="see">Left over 0, so nothing is missed.</p></div></li>
+
+<li><div><h3>Add up the levels</h3><p>Make a block named <code>Needed</code>:</p>
+<pre><code>Level 1 + Level 2 + Level 3</code></pre>
+<p class="see">Screw 400, Board 86, Leg 40, Runner 40 and Knob 20, along with the parts the shop makes itself.</p>
+<figure><img src="pictures/parts-levels.png" width="1240" height="960" alt="Three blocks, Level 1, Level 2 and Level 3, with Left over at zero and Needed adding them up."></figure></div></li>
+
+<li><div><h3>Compare with the stock</h3><p>Copy this table, click an empty place, and paste. Then change its <b>Name</b> from Pasted to <code>Stock</code>.</p>
+<table id="stock"><tr><th></th><th>On hand</th><th>Unit cost</th></tr><tr><td>Board</td><td>40</td><td>$6.50</td></tr><tr><td>Screw</td><td>250</td><td>$0.08</td></tr><tr><td>Leg</td><td>60</td><td>$9.00</td></tr><tr><td>Runner</td><td>12</td><td>$4.25</td></tr><tr><td>Knob</td><td>30</td><td>$1.10</td></tr></table>
+<p><button data-copy="stock">Copy stock</button></p>
+<p>It has only the parts the shop buys. Make a block named <code>To buy</code>:</p>
+<pre><code>IF(Stock[On hand] &lt; Needed, Needed - Stock[On hand], 0)</code></pre>
+<p class="see">Board 46, Screw 150, Leg 0, Runner 28 and Knob 0.</p></div></li>
+
+<li><div><h3>Work out the cost</h3><p>Make a block named <code>Cost</code>:</p>
+<pre><code>To buy * Stock[Unit cost]</code></pre>
+<p>Then a small one named <code>Total</code>:</p>
+<pre><code>SUM(Cost)</code></pre>
+<p class="see">Board 299, Screw 12 and Runner 119, for a Total 430.</p></div></li>
+
+<li><div><h3>Write the purchase order</h3><p>Choose <b>Flow</b>, then <b>Decision</b>, and click the title of To buy. In <b>Test</b> at the top, type this and press Enter:</p>
+<pre><code>To buy &gt; 0</code></pre>
+<p>Click the title of <b>Decision yes</b> and rename it <code>Purchase order</code>.</p>
+<p class="see">3 yes, 2 no. The purchase order lists Board, Screw and Runner.</p>
+<p>To see the whole dataflow, choose <b>Arrange</b>, then <b>Organize by flow</b>. Then choose <b>Move</b>, then <b>Arrows</b>, and click the title of Needed.</p>
+<figure><a href="pictures/parts-flow.png"><img src="pictures/parts-flow.png" width="1217" height="340" alt="The blocks laid out from left to right. Red arrows run from BOM and Orders through three levels to Needed, and gray ones on to the purchase order."></a></figure></div></li>
+
+<li><div><h3>Ask what if</h3><p>In Orders, change the desks from 10 to <code>20</code>.</p>
+<p class="see">Total goes from 430 to 1,141.6. Leg and Knob join the purchase order: Board 96, Screw 470, Leg 20, Runner 68 and Knob 10.</p>
+<p>Type <code>10</code> back in.</p></div></li>
+
+<li><div><h3>Break it, then fix it</h3><p>Suppose every board now gets a tag. Click the last number in BOM and press Enter to add a row. Fill it in with <code>Board</code>, <code>Tag</code> and <code>1</code>.</p>
+<p class="see">Needed asks for 66 tags, but there are 86 boards. Left over says 20, so there is another level.</p>
+<p>Make a block named <code>Level 4</code>:</p>
+<pre><code>SUMBY(BOM[Quantity] * IFMISSING(LOOKUP(BOM[Parent], Level 3), 0), BOM[Part])</code></pre>
+<p class="see">Tag 20.</p>
+<p>Click the title of Needed and add the new level to its formula:</p>
+<pre><code>Level 1 + Level 2 + Level 3 + Level 4</code></pre>
+<p>Then change the formula of Left over, so that it looks past Level 4:</p>
+<pre><code>SUM(BOM[Quantity] * IFMISSING(LOOKUP(BOM[Parent], Level 4), 0))</code></pre>
+<p class="see">Needed asks for 86 tags, and Left over is 0 again.</p></div></li>
+
+<li><div><h3>Keep your work</h3><p>Choose <b>File</b>, then <b>Download ScottBlocks file</b>. You can hand that file in, or open it later on any computer.</p></div></li>
+</ol>
+</section>
+
+<section class="band desk"><div class="ask"><h2>Questions to assign</h2>
+<ol style="margin-top:14px;padding-left:24px"><li>Doubling the desks more than doubled the total, from $430 to $1,141.60. Why?</li>
+<li>What would the buyer order if you counted only the screws listed directly under desks and bookcases? What would happen on the shop floor?</li>
+<li>Suppose five finished drawers were already in stock. At which level would you take them off, and why not at the end?</li></ol></div>
+<p style="margin-top:28px">The app has a finished version with sliders for the orders. Choose <b>File</b>, <b>Examples library</b>, then <b>Bill of materials</b>.</p>
+<p><a href="control-chart.html">Next: Control chart</a></p></section>
+<script src="copy.js"></script>
+</body></html>

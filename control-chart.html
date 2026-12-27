@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Control chart lesson</title>
+<meta name="description" content="A ScottBlocks lesson: turn 100 measurements into an X-bar chart with control limits, find the sample to investigate, and work out Cpk.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="lesson">
+<header class="top"><b>ScottBlocks</b><a href="index.html">Overview</a><a href="first-blocks.html">Warm-up</a></header>
+
+<section class="band desk">
+<h1>Control chart</h1>
+<p class="lead">A saw cuts table legs that should be 450 mm long. You will find out whether it is running steadily, which sample to look into, and whether the saw is good enough for the customer. If ScottBlocks is new to you, do the <a href="first-blocks.html">warm-up</a> first.</p>
+<p class="go"><a href="app/index.html" target="_blank">Open ScottBlocks in a new tab</a><a href="data/Legs.csv" download>Download Legs.csv</a></p>
+<p>Every process varies a little. <b>Control limits</b> show how much the average of a sample should vary when nothing has changed. A point outside them is a reason to look for a cause.</p>
+</section>
+
+<section class="band">
+<ol class="steps">
+<li><div><h3>Bring in the measurements</h3><p>Choose <b>File</b>, then <b>New blank</b>. Then choose <b>File</b>, <b>Import a file…</b>, and pick the <b>Legs.csv</b> you downloaded.</p>
+<p class="see">A block called <b>Legs</b> with 100 rows: five legs in each of 20 samples.</p></div></li>
+
+<li><div><h3>Average each sample</h3><p>Choose <b>Block</b> and drag a box on an empty place. Name it <code>Average</code>, type this in the <b>=</b> box, and press Enter:</p>
+<pre><code>AVGBY(Legs[Length], Legs[Sample])</code></pre>
+<p class="see">20 rows. Sample 1: 450.06, and sample 16: 449.02.</p>
+<p class="stuck">If the block you had before changes instead, your drag didn’t make a new one. Choose <b>Undo</b> until it is back, and start the drag on the dots, away from other blocks.</p></div></li>
+
+<li><div><h3>Find the range of each sample</h3><p>Make another block the same way. If you run out of room, scroll, or move a block by dragging its title. Name it <code>Range</code>. It is the longest leg less the shortest:</p>
+<pre><code>MAXBY(Legs[Length], Legs[Sample]) - MINBY(Legs[Length], Legs[Sample])</code></pre>
+<p class="see">Sample 1: 1.6, sample 2: 2.6, and so on.</p></div></li>
+
+<li><div><h3>Find the center and the usual range</h3><p>Make two small blocks. Name the first <code>Center</code>:</p>
+<pre><code>AVG(Average)</code></pre>
+<p>Name the second <code>Rbar</code>, for the average range:</p>
+<pre><code>AVG(Range)</code></pre>
+<p class="see">Center 450.09 and Rbar 1.33.</p></div></li>
+
+<li><div><h3>Work out the control limits</h3><p>Make a small block, one cell in size. Name it <code>A2</code>, and type <code>0.577</code> in its cell. This is the usual factor for samples of five, from a table in most quality textbooks.</p>
+<p>Make a block named <code>Upper</code>:</p>
+<pre><code>Center + A2 * Rbar</code></pre>
+<p>And one named <code>Lower</code>:</p>
+<pre><code>Center - A2 * Rbar</code></pre>
+<p class="see">Upper 450.86 and Lower 449.32.</p>
+<figure><img src="pictures/quality-limits.png" width="1240" height="960" alt="Legs, Average and Range, with small blocks for Center, Rbar, A2, Upper and Lower."></figure></div></li>
+
+<li><div><h3>Put the averages beside the limits</h3><p>Make a block named <code>Chart</code>:</p>
+<pre><code>IF(Col = 1, Average, IF(Col = 2, Upper, Lower))</code></pre>
+<p>It shows one column so far. Click its title and open <b>Labels &amp; options</b>. Turn on <b>Column labels</b>, and set <b>Columns</b> to <code>3</code>. Then type the headings across the top: <code>Average</code>, <code>Upper</code> and <code>Lower</code>.</p>
+<p class="see">Sample 1 reads 450.06, 450.86 and 449.32.</p></div></li>
+
+<li><div><h3>Draw the control chart</h3><p>Choose <b>Graph</b> and click the title of Chart. Click the title of the graph, set <b>Style</b> to <b>Line</b>, and turn off <b>Include zero</b>.</p>
+<p class="see">One point, sample 16, falls below the lower limit.</p>
+<figure><img src="pictures/quality-chart.png" width="408" height="268" alt="A line graph of 20 sample averages between an upper and a lower limit. Sample 16 is below the lower one."></figure></div></li>
+
+<li><div><h3>Let the limits choose</h3><p>Choose <b>Flow</b>, then <b>Decision</b>, and click the title of Average. In <b>Test</b> at the top, type this and press Enter:</p>
+<pre><code>AND(Average &lt;= Upper, Average &gt;= Lower)</code></pre>
+<p>Click the title of <b>Decision no</b> and rename it <code>Investigate</code>.</p>
+<p class="see">19 yes, 1 no. Investigate lists sample 16, at 449.02.</p></div></li>
+
+<li><div><h3>Look into sample 16</h3><p>Make a block named <code>Sample 16</code>:</p>
+<pre><code>FILTER(Legs, Legs[Sample] = 16)</code></pre>
+<p class="see">449.1, 449.4, 448.8, 449.5 and 448.3. All five legs are short, so it wasn’t one bad cut.</p></div></li>
+
+<li><div><h3>Ask if the saw is good enough</h3><p>The limits came from the saw. The <b>tolerance</b> comes from the customer, who accepts legs within 2 mm of 450.</p>
+<p>Make a small block named <code>Tolerance</code>, type <code>2</code> in its cell, and choose <b>Add slider</b>. Then make a small block named <code>Cpk</code>:</p>
+<pre><code>(Tolerance - ABS(Center - 450)) / (3 * Rbar / 2.326)</code></pre>
+<p>Cpk compares the room inside the tolerance with how much the saw varies. Dividing Rbar by 2.326 gives the standard deviation, for samples of five.</p>
+<p class="see">Cpk 1.11. Many customers ask for at least 1.33.</p>
+<p>Cpk means little until the process is in control, so sample 16 comes first.</p></div></li>
+
+<li><div><h3>Ask what if</h3><p>Drag the Tolerance slider, then type <code>3</code> in its cell.</p>
+<p class="see">Cpk rises to 1.7. Upper and Lower stay at 450.86 and 449.32, because the saw hasn’t changed.</p>
+<p>Type <code>2</code> back in. To see the whole dataflow, choose <b>Arrange</b>, then <b>Organize by flow</b>. Then choose <b>Move</b>, then <b>Arrows</b>, and click the title of Investigate.</p>
+<p class="see">Red arrows lead back to what found sample 16. Tolerance and Cpk are faded, because they had no part in it.</p>
+<figure><a href="pictures/quality-flow.png"><img src="pictures/quality-flow.png" width="945" height="708" alt="The finished blocks laid out from left to right. Red arrows run from Legs through the averages and limits to the decision and Investigate. Tolerance and Cpk are faded."></a></figure></div></li>
+
+<li><div><h3>Keep your work</h3><p>Choose <b>File</b>, then <b>Download ScottBlocks file</b>. You can hand that file in, or open it later on any computer.</p></div></li>
+</ol>
+</section>
+
+<section class="band desk"><div class="ask"><h2>Questions to assign</h2>
+<ol style="margin-top:14px;padding-left:24px"><li>Suppose the cause of sample 16 is found and fixed. Should its legs still count in the limits? Work out the center without them.</li>
+<li>A looser tolerance raised Cpk from 1.11 to 1.7. Did the saw get any better? Who should decide the tolerance?</li>
+<li>Sample 2 has the widest range, 2.6, but its average looks ordinary. What could this chart miss, and what would you draw to catch it?</li></ol></div>
+<p style="margin-top:28px">The app has a finished version. Choose <b>File</b>, <b>Examples library</b>, then <b>Control chart</b>.</p>
+<p><a href="index.html">Back to the overview</a></p></section>
+</body></html>

@@ -33,7 +33,7 @@ h1{flex:none;margin:0 6px 0 0;font-size:21px;line-height:1;font-weight:800;font-
 @media(max-width:560px){header{flex-wrap:wrap;padding:6px 10px}#ws{order:5;flex:1 1 100px;border-color:var(--rule);height:44px}#zoom{order:6}#undo{margin-left:auto}h1{font-size:19px;margin:0}h1 small{font-size:0}header{gap:6px}header .p,header summary{padding:0 8px;font-size:15px}header{position:relative}#file{position:static}#file .pop{left:10px;right:10px;width:auto;top:calc(100% + 4px)}}
 </style>
 <header>
-<h1>ScottBlocks <small>alpha1 <time id="built" datetime="2026-12-27T06:40:01.542Z"></time></small></h1>
+<h1>ScottBlocks <small>alpha1 <time id="built" datetime="2026-12-27T21:49:48.238Z"></time></small></h1>
 <input id="ws" aria-label="Workspace name" maxlength="60" autocomplete="off">
 <div id="zoom" role="group" aria-label="Zoom"><button id="zo" aria-label="Zoom out">−</button><button id="z1" aria-label="Zoom to 100%">100%</button><button id="zi" aria-label="Zoom in">+</button><button id="zf">Fit</button></div>
 <button class="p" id="undo">Undo</button><button class="p" id="redo">Redo</button>
@@ -4228,7 +4228,7 @@ ${SAFE}`
     const L0 = B(g.lab), L = L0 && isCells(L0) && !fixed(L0) ? L0 : void 0, lb = L ? Array.from({ length: n2 }, (_, i) => fmt(L.cols.length > L.rows.length ? i < L.cols.length ? safe(L, 0, i) : "" : i < L.rows.length ? safe(L, O ? O[i] : i, 0) : "")) : TB ? rowNames(b, O) : flag(b, x) ? arr(b, x).map((o2, i, A) => A[O ? O[i] : i].t) : null, names2 = k > 1 && flag(b, y0) ? arr(b, y0).map((o2) => o2.t) : null;
     const near2 = !!g.near && g.kind == "line", flat = near2 && all2.every((v) => v == all2[0]) ? Math.abs(all2[0]) / 100 || 1 : 0, lo0 = Math.min(...near2 ? [] : [0], ...all2) - flat, hi0 = Math.max(...near2 ? [] : [0], ...all2) + flat, q = (hi0 - lo0 || 1) / 4, e = 10 ** Math.floor(Math.log10(q)), st = [1, 2, 5, 10].find((v) => v * e >= q * 0.999) * e, lo = Math.floor(lo0 / st) * st, hi = Math.ceil(hi0 / st) * st || st;
     const places2 = Math.max(0, -Math.floor(Math.log10(st) + 1e-9) - (b.f == "pct" ? 2 : 0)), close2 = near2 ? new Intl.NumberFormat("en-US", { ...b.f ? FM[b.f] : {}, minimumFractionDigits: places2, maximumFractionDigits: places2 }) : null, mark4 = (v) => close2 ? close2.format(v) : fmt(v, b.f);
-    const l = 16 + 7 * Math.max(mark4(hi).length, mark4(lo).length), bot = lb ? 26 : 12, T = names2 ? 34 : 14, x1 = w2 - 12, y = (v) => T + (h - T - bot) * (hi - v) / (hi - lo), step3 = (x1 - l) / n2;
+    const l = 16 + 7 * Math.max(mark4(hi).length, mark4(lo).length), bot = lb ? 26 : 12, T = names2 ? 34 : 14, x1 = w2 - 12, y = (v) => T + (h - T - bot) * (hi - v) / (hi - lo), step4 = (x1 - l) / n2;
     let o = "";
     const F2 = ["var(--red)", "var(--ink)", "var(--steel)", "url(#hatch)"];
     if (names2) {
@@ -4251,23 +4251,23 @@ ${SAFE}`
         let at4 = null;
         d.forEach((v, i) => {
           if (v == null) return;
-          const X = l + step3 * (i + 0.5);
+          const X = l + step4 * (i + 0.5);
           if (at4) o += `<path d="M${at4.X} ${y(at4.v)}L${X} ${y(v)}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"${i - at4.i > 1 ? ' stroke-dasharray="2 8"' : ""}/>`;
           at4 = { X, v, i };
           o += `<circle cx="${X}" cy="${y(v)}" r="4" fill="${f}"/>`;
         });
       } else d.forEach((v, i) => {
         if (v != null) {
-          const u = step3 * 0.72 / k;
-          o += `<rect x="${l + step3 * (i + 0.14) + s * u}" y="${Math.min(y(v), y(0))}" width="${Math.max(1, u - 1.5)}" height="${Math.abs(y(v) - y(0))}" fill="${f}"/>`;
+          const u = step4 * 0.72 / k;
+          o += `<rect x="${l + step4 * (i + 0.14) + s * u}" y="${Math.min(y(v), y(0))}" width="${Math.max(1, u - 1.5)}" height="${Math.abs(y(v) - y(0))}" fill="${f}"/>`;
         }
       });
     });
     if (lb) {
-      const few = 28 / step3 > 1, room = few ? Math.min(75, Math.max(28, 8 * Math.max(...lb.slice(0, n2).map((t) => String(t ?? "").length)))) : 28, ev = Math.max(1, Math.ceil(room / step3)), m = Math.max(1, Math.floor(step3 * ev / 7.5));
+      const few = 28 / step4 > 1, room = few ? Math.min(75, Math.max(28, 8 * Math.max(...lb.slice(0, n2).map((t) => String(t ?? "").length)))) : 28, ev = Math.max(1, Math.ceil(room / step4)), m = Math.max(1, Math.floor(step4 * ev / 7.5));
       for (let i = 0; i < n2; i += ev) {
         const t = String(lb[i] ?? "");
-        o += `<text x="${l + step3 * (i + 0.5)}" y="${h - 8}" text-anchor="middle">${esc(t.length > m ? t.slice(0, Math.max(1, m - 1)) + "…" : t)}</text>`;
+        o += `<text x="${l + step4 * (i + 0.5)}" y="${h - 8}" text-anchor="middle">${esc(t.length > m ? t.slice(0, Math.max(1, m - 1)) + "…" : t)}</text>`;
       }
     }
     return `<svg width="${w2}" height="${h}" role="img" aria-label="Graph of ${esc(b.name)}${near2 ? `. The scale starts at ${mark4(lo)}` : ""}">${o}</svg>`;
@@ -4965,6 +4965,18 @@ ${SAFE}`
     }
     return n2 ? s : null;
   }
+  function both(a, b) {
+    const s = {};
+    let n2 = 0;
+    for (const k in { ...a, ...b }) {
+      const from = (a[k] ?? b[k])[0], to2 = (b[k] ?? a[k])[1];
+      if (from !== to2) {
+        s[k] = [from, to2];
+        n2++;
+      }
+    }
+    return n2 ? s : null;
+  }
   var same2 = (a, b) => !!a && !!b && !changes(a, b);
   function apply(p, s, side2) {
     const o = { ...p };
@@ -5104,7 +5116,7 @@ ${SAFE}`
       return small(who2);
     }
   }
-  function setAside2({ id, rev, head: head2, p, step: step3 }, who2) {
+  function setAside2({ id, rev, head: head2, p, step: step4 }, who2) {
     const put2 = (o) => {
       try {
         localStorage.setItem(place2("late", who2) + id, JSON.stringify(o));
@@ -5113,7 +5125,7 @@ ${SAFE}`
         return false;
       }
     }, size2 = Object.values(p).reduce((n2, s) => n2 + s.length, 0);
-    if ((size2 > 4e6 || !put2({ id, rev, head: head2, p })) && step3) put2({ id, rev, head: head2, now: Object.fromEntries(Object.entries(step3).map(([k, s]) => [k, s[1] ?? null])) });
+    if ((size2 > 4e6 || !put2({ id, rev, head: head2, p })) && step4) put2({ id, rev, head: head2, now: Object.fromEntries(Object.entries(step4).map(([k, s]) => [k, s[1] ?? null])) });
   }
   function late(from) {
     const o = [];
@@ -5136,7 +5148,7 @@ ${SAFE}`
 
   // src/storage/save.ts
   var store = { lib: { cur: null, ws: {} }, sync: null, watching: () => false, refuse: () => {
-  }, dl: null, timer: 0, undo: [], redo: [], last: {} };
+  }, dl: null, timer: 0, undo: [], redo: [], open: null, last: {} };
   var OLD2 = "scottplot";
   var KEY = "scottblocks-a1";
   var wid = () => "w" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -5160,33 +5172,36 @@ ${SAFE}`
     later(1200);
   }
   var unsaved = () => !same2(split(S), store.last);
-  function save() {
+  function step(onto) {
     const p = split(S), d = changes(store.last, p);
-    if (!d) return;
-    if (store.watching()) return store.refuse();
-    store.undo.push(d);
-    if (store.undo.length > 100) store.undo.shift();
+    if (!d) return onto;
+    if (store.watching()) {
+      store.refuse();
+      return onto;
+    }
+    const L = store.undo, i = onto ? L.indexOf(onto) : -1, joins = i >= 0 && !L.slice(i + 1).some((s) => Object.keys({ ...onto, ...d }).some((k) => k in s)), now5 = joins ? both(onto, d) : d;
+    if (joins) L.splice(i, 1);
+    if (now5) L.push(now5);
+    if (L.length > 100) L.shift();
     store.redo = [];
     store.last = p;
     stash();
     btns();
+    return now5;
+  }
+  function save() {
+    const open3 = store.open;
+    store.open = null;
+    step(open3);
+  }
+  function saveSoFar() {
+    store.open = step(store.open);
+  }
+  function saveApart() {
+    step(null);
   }
   function saveOnto(run4) {
-    if (!run4.step || store.undo.at(-1) != run4.step) {
-      run4.from = store.last;
-      const had = store.undo.at(-1);
-      save();
-      run4.step = store.undo.at(-1) == had ? void 0 : store.undo.at(-1);
-      return;
-    }
-    const p = split(S), d = changes(run4.from, p);
-    if (same2(p, store.last) || !d) return;
-    if (store.watching()) return store.refuse();
-    store.undo[store.undo.length - 1] = run4.step = d;
-    store.redo = [];
-    store.last = p;
-    stash();
-    btns();
+    run4.step = step(store.undo.at(-1) == run4.step ? run4.step : null);
   }
   function saveQuietly() {
     const p = split(S);
@@ -5207,8 +5222,8 @@ ${SAFE}`
     for (const id in store.lib.ws) {
       const e = store.lib.ws[id], k = disk.kept.get(id);
       if (!e.p) continue;
-      const step3 = changes(k?.p ?? {}, e.p), head2 = headOf(e);
-      if (!k || step3 || JSON.stringify(head2) != JSON.stringify(headOf(k.head))) jobs.push({ id, rev: k?.head.rev ?? 0, head: head2, p: e.p, step: step3 });
+      const step4 = changes(k?.p ?? {}, e.p), head2 = headOf(e);
+      if (!k || step4 || JSON.stringify(head2) != JSON.stringify(headOf(k.head))) jobs.push({ id, rev: k?.head.rev ?? 0, head: head2, p: e.p, step: step4 });
     }
     for (const [id, k] of disk.kept) if (!store.lib.ws[id]) jobs.push({ id, rev: k.head.rev });
     return jobs;
@@ -5253,7 +5268,7 @@ ${SAFE}`
   }
   function closing() {
     if (!disk.to) return;
-    if (S && unsaved()) save();
+    if (S) saveSoFar();
     for (const j of waiting()) if (j.head) setAside2(j, disk.to.who);
   }
   var later = (ms) => {
@@ -5284,6 +5299,7 @@ ${SAFE}`
       draw();
     }
     if (keep == "quietly") saveQuietly();
+    else if (keep == "apart") saveApart();
     else if (keep) save();
   }
   function commit(grew = []) {
@@ -5399,9 +5415,9 @@ ${SAFE}`
   };
   function merge(a, b, x) {
     if (joined(a.id, x).has(b.id)) return 0;
-    const GA = mates(a, x), GB = mates(b, x), A = arr(a, x), Z = arr(b, x), both = flag(a, x) && flag(b, x), any = flag(a, x) || flag(b, x), used = /* @__PURE__ */ new Set(), plan = [];
+    const GA = mates(a, x), GB = mates(b, x), A = arr(a, x), Z = arr(b, x), both2 = flag(a, x) && flag(b, x), any = flag(a, x) || flag(b, x), used = /* @__PURE__ */ new Set(), plan = [];
     A.forEach((p, i) => {
-      let j = both ? Z.findIndex((q, k) => !used.has(k) && norm(p.t) && norm(q.t) == norm(p.t)) : i < Z.length ? i : -1;
+      let j = both2 ? Z.findIndex((q, k) => !used.has(k) && norm(p.t) && norm(q.t) == norm(p.t)) : i < Z.length ? i : -1;
       if (j >= 0) used.add(j);
       plan.push({ a: i, b: j, t: flag(a, x) ? p.t : j >= 0 ? Z[j].t : "" });
     });
@@ -6111,8 +6127,8 @@ ${SAFE}`
   function withTypes(file) {
     const names2 = new Map(file.blocks.map((b) => [b.id, b.name]));
     return { ...file, blocks: file.blocks.map((old) => {
-      const { graph: graph2, dec: dec2, step: step3, note: note2, ...b } = old, from = names2.get(b.src);
-      b.type = !graph2 ? "cells" : dec2 ? "decision" : step3 ? "step" : note2 ? "note" : "graph";
+      const { graph: graph2, dec: dec2, step: step4, note: note2, ...b } = old, from = names2.get(b.src);
+      b.type = !graph2 ? "cells" : dec2 ? "decision" : step4 ? "step" : note2 ? "note" : "graph";
       if (graph2 && from && (b.name == from + " graph" || String(b.name).startsWith("Graph of " + from))) b.auto = 1;
       return b;
     }) };
@@ -6346,6 +6362,7 @@ ${SAFE}`
     const d = from.pop();
     if (!d) return;
     to2.push(d);
+    store.open = null;
     store.last = apply(store.last, d, from == store.undo ? 0 : 1);
     show();
     stash();
@@ -6488,7 +6505,7 @@ ${L.join(",\n")}
   async function clash(ids) {
     for (const id of ids) {
       const k = await disk.to.read(id);
-      if (id == store.lib.cur && S && unsaved()) save();
+      if (id == store.lib.cur && S) saveSoFar();
       const e = store.lib.ws[id], was2 = disk.kept.get(id);
       if (!k) {
         disk.kept.delete(id);
@@ -6673,6 +6690,17 @@ ${L.join(",\n")}
 
   // src/input/typing.ts
   var oldLabel = "";
+  var left = /* @__PURE__ */ new Set();
+  var soon2 = (f) => {
+    const go5 = () => {
+      if (left.delete(go5)) f();
+    };
+    left.add(go5);
+    setTimeout(go5);
+  };
+  addEventListener("keydown", () => {
+    for (const go5 of left) go5();
+  }, true);
   w.addEventListener("focusin", (e) => {
     const b = own(e), t = e.target;
     if (!b || !t.matches("input")) return;
@@ -6699,8 +6727,8 @@ ${L.join(",\n")}
     const b = own(e), t = e.target;
     if (b?.f && t.dataset?.k) t.value = disp(b, typed(b, t.dataset.k));
   });
-  w.addEventListener("focusout", (e) => setTimeout(() => {
-    if (!drag && !(e.target.id && document.activeElement?.id == e.target.id) && unsaved()) save();
+  w.addEventListener("focusout", (e) => soon2(() => {
+    if (!drag && !(e.target.id && document.activeElement?.id == e.target.id)) save();
   }));
   w.addEventListener("change", (e) => {
     const b = own(e), t = e.target, x = t.dataset.l;
@@ -6708,7 +6736,7 @@ ${L.join(",\n")}
       if (norm(oldLabel) && norm(t.value) && norm(oldLabel) != norm(t.value) && !/[\[\],]/.test(t.value)) rename(b, x, +t.dataset.i, oldLabel, t.value.trim());
       oldLabel = t.value;
     }
-    setTimeout(() => {
+    soon2(() => {
       if (t.id && document.activeElement?.id == t.id) return;
       if (S.blocks.some((o) => o.fit || o.ai?.gives == "rows") && x || S.blocks.some((o) => o.sk)) commit();
       else save();
@@ -6816,7 +6844,7 @@ ${L.join(",\n")}
     i.setAttribute("aria-label", `Type over ${b.name} ${b.rows[r].t || "row " + (r + 1)}`);
     i.value = start3 ?? had;
     for (const e of ["focusin", "keydown", "input", "change", "paste"]) i.addEventListener(e, (q) => q.stopPropagation());
-    const end2 = (keep, step3) => {
+    const end2 = (keep, step4) => {
       if (done4) return;
       done4 = 1;
       const t = keep ? i.value : had;
@@ -6826,8 +6854,8 @@ ${L.join(",\n")}
         setEx(b, r, c, t);
         say(t.trim() ? `Typed over, and marked with a red corner. Clear the cell to bring the ${first(b)} back.` : `The ${first(b)} is back.`);
       }
-      if (step3 != null) {
-        const O = ord(b), n2 = O[O.indexOf(r) + step3];
+      if (step4 != null) {
+        const O = ord(b), n2 = O[O.indexOf(r) + step4];
         ($(`o${b.id}-${n2}-${c}`) ?? $(`o${b.id}-${r}-${c}`))?.focus();
       }
     };
@@ -6998,7 +7026,7 @@ ${L.join(",\n")}
   var dial = (name, x, y, v, lo, hi, st, f) => block(name, x, y, 1, 1, [[v]], "", { ...f ? { f } : {}, sl: { lo, hi, st, base: String(v) } });
   var calcAt = (name, x, y, f, m) => block(name, x, y, 1, 1, null, f, { fit: 1, ...m });
   var dec = (name, x, y, test) => flowBlock("dec", x, y, { name, test });
-  var step = (name, x, y, text, w2 = 190, h = 64) => flowBlock("step", x, y, { name, text, w: w2, h });
+  var step2 = (name, x, y, text, w2 = 190, h = 64) => flowBlock("step", x, y, { name, text, w: w2, h });
   var flowTo = (...L) => {
     for (const [a, b, t = ""] of L) S.links.push({ id: nid(), a: a.id, b: b.id, t });
   };
@@ -7023,7 +7051,7 @@ ${L.join(",\n")}
     calcAt("Ratio", 272, 306, "(Payment + Debts) / (Income / 12)", { f: "pct" });
     block("Limit", 272, 434, 1, 1, [["40%"]]);
     block("Minimum", 272, 562, 1, 1, [[620]]);
-    const a = step("Application", 455, 24, "Loan application"), d1 = dec("Credit", 440, 150, "Score >= Minimum"), d2 = dec("Affordable", 440, 370, "Ratio <= Limit"), d3 = dec("Large loan", 440, 590, "Loan > 500000"), n1 = step("Decline", 740, 188, "Decline: score is under {Minimum}"), n2 = step("Smaller loan", 740, 408, "Offer up to {Most} dollars"), y3 = step("Second review", 740, 628, "Send to a manager"), n3 = step("Approve", 455, 810, "Approve at {Payment} a month");
+    const a = step2("Application", 455, 24, "Loan application"), d1 = dec("Credit", 440, 150, "Score >= Minimum"), d2 = dec("Affordable", 440, 370, "Ratio <= Limit"), d3 = dec("Large loan", 440, 590, "Loan > 500000"), n1 = step2("Decline", 740, 188, "Decline: score is under {Minimum}"), n2 = step2("Smaller loan", 740, 408, "Offer up to {Most} dollars"), y3 = step2("Second review", 740, 628, "Send to a manager"), n3 = step2("Approve", 455, 810, "Approve at {Payment} a month");
     flowTo([a, d1], [d1, d2, "yes"], [d1, n1, "no"], [d2, d3, "yes"], [d2, n2, "no"], [d3, y3, "yes"], [d3, n3, "no"]);
     noteAt(24, 672, 352, 236, "# Loan approval\nDrag a slider and watch the path change. Payment is for a 30-year loan. Ratio is the share of monthly income that goes to debt.\n\nThe rules are made up for this example. They are not lending advice.");
   });
@@ -7032,7 +7060,7 @@ ${L.join(",\n")}
     block("Weights", 24, 340, 1, ["Quiz", "Midterm", "Final"], [["20%", "30%", "50%"]]);
     dial("Pass mark", 24, 460, 60, 40, 90, 1);
     const g = calcAt("Grade", 480, 24, "Scores[Quiz] * Weights[Quiz] + Scores[Midterm] * Weights[Midterm] + Scores[Final] * Weights[Final]"), d = dec("Passed", 470, 350, "Grade >= Pass mark"), p = calcAt("Pass", 800, 334, "YES(Passed)"), t = calcAt("Retake", 480, 590, "NO(Passed)");
-    const pa = calcAt("Pass avg", 1070, 390, 'IF(COUNT(Pass) = 0, "none", AVG(Pass))'), d2 = dec("Close call", 800, 578, "Retake >= Pass mark - 5"), mk = calcAt("Makeup", 1110, 604, "YES(Close call)"), tu = calcAt("Tutoring", 810, 800, "NO(Close call)"), s1 = step("Makeup step", 1115, 770, "Offer a makeup quiz"), s2 = step("Tutoring step", 1115, 880, "Set up tutoring");
+    const pa = calcAt("Pass avg", 1070, 390, 'IF(COUNT(Pass) = 0, "none", AVG(Pass))'), d2 = dec("Close call", 800, 578, "Retake >= Pass mark - 5"), mk = calcAt("Makeup", 1110, 604, "YES(Close call)"), tu = calcAt("Tutoring", 810, 800, "NO(Close call)"), s1 = step2("Makeup step", 1115, 770, "Offer a makeup quiz"), s2 = step2("Tutoring step", 1115, 880, "Set up tutoring");
     flowTo([sc, g], [g, d], [d, p, "yes"], [d, t, "no"], [p, pa], [t, d2], [d2, mk, "yes"], [d2, tu, "no"], [mk, s1], [tu, s2]);
     noteAt(24, 600, 408, 210, "# Grading a class\nGrade weighs three scores for each student. The first decision splits the class at the pass mark, and the second finds students within 5 points of it.\n\nMove Pass mark and watch students change sides. The students are made up.");
   });
@@ -7040,7 +7068,7 @@ ${L.join(",\n")}
     const R2 = [["Laptop", "IT", 1450], ["Monitors", "IT", 620], ["Software", "IT", 380], ["Flights", "Sales", 980], ["Hotel", "Sales", 540], ["Lunch", "Sales", 165], ["Booth", "Marketing", 2200], ["Flyers", "Marketing", 310], ["Photos", "Marketing", 275], ["Paper", "Office", 85], ["Chairs", "Office", 760], ["Coffee", "Office", 120]];
     const e = block("Expenses", 24, 24, R2.map((q) => q[0]), ["Dept", "Amount"], R2.map((q) => q.slice(1)), "", { tr: "sum" });
     dial("Limit", 406, 24, 500, 0, 2e3, 25);
-    const d = Object.assign(dec("Over limit", 365, 160, "Expenses[Amount] > Limit"), { w: 290 }), y = calcAt("Review", 730, 60, "YES(Over limit)", { tr: "sum" }), n2 = calcAt("Pay now", 358, 370, "NO(Over limit)", { tr: "sum" }), s1 = step("Manager step", 1130, 150, "Manager checks {COUNT(Review)} items");
+    const d = Object.assign(dec("Over limit", 365, 160, "Expenses[Amount] > Limit"), { w: 290 }), y = calcAt("Review", 730, 60, "YES(Over limit)", { tr: "sum" }), n2 = calcAt("Pay now", 358, 370, "NO(Over limit)", { tr: "sum" }), s1 = step2("Manager step", 1130, 150, "Manager checks {COUNT(Review)} items");
     const by2 = calcAt("By dept", 76, 680, "SUMBY(Expenses[Amount], Expenses[Dept])");
     block("Budgets", 76, 870, ["IT", "Sales", "Marketing", "Office"], 1, col1([2500, 1500, 2500, 1e3]));
     const d2 = dec("Over budget", 370, 682, "By dept > Budgets"), ov = calcAt("Over", 690, 708, "YES(Over budget)"), wi = calcAt("Within", 380, 900, "NO(Over budget)"), am = calcAt("Overage", 970, 708, "Over - Budgets", { tr: "sum" });
@@ -7056,7 +7084,7 @@ ${L.join(",\n")}
     calcAt("Sales", 272, 178, "IF(Price < 50, 900 - 18 * Price, 0)");
     calcAt("Needed", 272, 306, 'IF(Margin > 0, Fixed cost / Margin, "none")', { f: "int" });
     calcAt("Profit", 272, 434, "Margin * Sales - Fixed cost", { f: "int" });
-    const d1 = dec("Worth making", 440, 24, "Margin > 0"), d2 = dec("Enough sales", 440, 244, "Sales >= Needed"), n1 = step("Raise price", 740, 62, "Price it above {Unit cost}"), n2 = step("Hold off", 740, 282, "Hold off: sales fall short of {Needed}"), y = step("Launch", 430, 464, "Launch at {Price}, for a profit of {Profit}", 240, 72);
+    const d1 = dec("Worth making", 440, 24, "Margin > 0"), d2 = dec("Enough sales", 440, 244, "Sales >= Needed"), n1 = step2("Raise price", 740, 62, "Price it above {Unit cost}"), n2 = step2("Hold off", 740, 282, "Hold off: sales fall short of {Needed}"), y = step2("Launch", 430, 464, "Launch at {Price}, for a profit of {Profit}", 240, 72);
     flowTo([d1, d2, "yes"], [d1, n1, "no"], [d2, y, "yes"], [d2, n2, "no"]);
     const P = [10, 15, 20, 25, 30, 35, 40, 45, 50];
     block("Prices", 24, 580, P.map((p) => "$" + p), 1, col1(P));
@@ -7071,7 +7099,7 @@ ${L.join(",\n")}
     dial("Tolerance", 160, 310, 1, 0, 4, 0.1);
     block("Needed", 24, 392, 1, 1, [[5]]);
     const re = calcAt("Result", 504, 24, "Dilution * Readings"), d = dec("In range", 494, 360, "ABS(Result - Target) <= Tolerance"), ac = calcAt("Accepted", 790, 344, "YES(In range)"), rt = calcAt("Retest", 504, 580, "NO(In range)"), d2 = Object.assign(dec("Enough", 760, 590, "COUNT(Accepted) >= Needed"), { w: 260 }), mean = calcAt("Mean", 1070, 400, 'IF(COUNT(Accepted) = 0, "none", AVG(Accepted))', { f: "dec" });
-    const s0 = step("Find sample", 800, 120, "Find {COUNT(Dilution) - COUNT(Result)} missing reading", 200), s1 = step("Rerun samples", 509, 740, "Rerun {COUNT(Retest)} samples"), s2 = step("Report", 1080, 628, "Report a mean of {Mean}"), s3 = step("Rerun batch", 795, 820, "Rerun the whole batch");
+    const s0 = step2("Find sample", 800, 120, "Find {COUNT(Dilution) - COUNT(Result)} missing reading", 200), s1 = step2("Rerun samples", 509, 740, "Rerun {COUNT(Retest)} samples"), s2 = step2("Report", 1080, 628, "Report a mean of {Mean}"), s3 = step2("Rerun batch", 795, 820, "Rerun the whole batch");
     flowTo([rd, re], [re, s0], [re, d], [d, ac, "yes"], [d, rt, "no"], [ac, mean], [ac, d2], [rt, s1], [d2, s2, "yes"], [d2, s3, "no"]);
     noteAt(24, 480, 420, 250, "# Lab sample check\nResult multiplies each reading by its dilution. S6 was never read, so it is flagged as missing and goes to neither side of the decision. It is not treated as zero.\n\nWiden Tolerance to accept more samples, or tighten it until the batch has too few. The readings are made up.");
   });
@@ -7193,7 +7221,7 @@ ${L.join(",\n")}
     graphAt(sc, 680, 980, 616, 250, "bars");
     const c = block("Test", 1340, 870, T, ["Actual", "Smoothing", "With growth"], null, "IF(Col = 1, Demand[Units], IF(Col = 2, Smoothing, With growth))", { f: "int" });
     graphAt(c, 680, 1260, 616, 290, "line");
-    const w2 = Object.assign(dec("Season matters", 1330, 1200, "AVG(Miss[With growth]) < AVG(Miss[Smoothing])"), { w: 290 }), y = step("Use the season", 1680, 1190, "Forecast {ROUND(LOOKUP(17, Demand[Units]) * Growth)} for next quarter", 200, 70), n2 = step("Use smoothing", 1680, 1310, "Smoothing does as well", 200, 70);
+    const w2 = Object.assign(dec("Season matters", 1330, 1200, "AVG(Miss[With growth]) < AVG(Miss[Smoothing])"), { w: 290 }), y = step2("Use the season", 1680, 1190, "Forecast {ROUND(LOOKUP(17, Demand[Units]) * Growth)} for next quarter", 200, 70), n2 = step2("Use smoothing", 1680, 1310, "Smoothing does as well", 200, 70);
     flowTo([w2, y, "yes"], [w2, n2, "no"]);
     noteAt(760, 24, 640, 164, "# Comparing forecasts\nFive ways to forecast how many chairs will sell, each using only earlier quarters. Quarters 13 to 20 test them, and Score is how far off each one was, on average.\n\nMove Alpha and see if smoothing can catch up. The figures are made up.");
   });
@@ -7209,7 +7237,7 @@ ${L.join(",\n")}
     calcAt("Variation", 680, 250, "STDEVBY(Sales[Units], Sales[Item])", { f: "dec" });
     calcAt("Safety stock", 460, 446, "z * Variation * SQRT(Items[Lead time])", { f: "int" });
     calcAt("Reorder point", 680, 446, "Daily sales * Items[Lead time] + Safety stock", { f: "int" });
-    const d = Object.assign(dec("Running low", 24, 480, "Items[On hand] <= Reorder point"), { w: 250 }), y = calcAt("Order now", 24, 810, "YES(Running low)"), n2 = calcAt("Wait", 460, 650, "NO(Running low)"), s = step("Buyer", 520, 836, "Order {COUNT(Order now[On hand])} items today");
+    const d = Object.assign(dec("Running low", 24, 480, "Items[On hand] <= Reorder point"), { w: 250 }), y = calcAt("Order now", 24, 810, "YES(Running low)"), n2 = calcAt("Wait", 460, 650, "NO(Running low)"), s = step2("Buyer", 520, 836, "Order {COUNT(Order now[On hand])} items today");
     flowTo([d, y, "yes"], [d, n2, "no"], [y, s]);
     calcAt("Safety cost", 1140, 170, "SUM(Safety stock * Items[Unit cost])", { f: "usd" });
     const c = calcAt("Cost of service", 900, 560, "Normal table[z] * SUM(Variation * SQRT(Items[Lead time]) * Items[Unit cost])", { f: "usd" }), g = graphAt(c, 1140, 600, 480, 300, "line");
@@ -7231,12 +7259,12 @@ ${L.join(",\n")}
     g.near = 1;
     g.name = "X-bar chart";
     delete g.auto;
-    const d = Object.assign(dec("In control", 800, 580, "AND(Average <= Upper, Average >= Lower)"), { w: 260 }), o = calcAt("Investigate", 1120, 620, "NO(In control)"), s = step("Stop the saw", 1370, 625, "Samples to look into: {COUNT(Investigate)}");
+    const d = Object.assign(dec("In control", 800, 580, "AND(Average <= Upper, Average >= Lower)"), { w: 260 }), o = calcAt("Investigate", 1120, 620, "NO(In control)"), s = step2("Stop the saw", 1370, 625, "Samples to look into: {COUNT(Investigate)}");
     flowTo([d, o, "no"], [o, s]);
     dial("Target", 800, 760, 450, 440, 460, 0.5);
     dial("Tolerance", 800, 890, 2, 0.5, 4, 0.1);
     calcAt("Cpk", 1050, 790, "MIN(Target + Tolerance - Center, Center - Target + Tolerance) / (3 * Rbar / d2)", { f: "dec" });
-    const k = dec("Capable", 1190, 760, "Cpk >= 1.33"), y = step("Can ship", 1460, 750, "Meets the usual 1.33"), n2 = step("Improve the saw", 1460, 850, "Reduce the variation");
+    const k = dec("Capable", 1190, 760, "Cpk >= 1.33"), y = step2("Can ship", 1460, 750, "Meets the usual 1.33"), n2 = step2("Improve the saw", 1460, 850, "Reduce the variation");
     flowTo([k, y, "yes"], [k, n2, "no"]);
     noteAt(1050, 950, 600, 250, "# Control chart\nFive table legs are measured in each of 20 samples, in millimeters. The limits come from the process itself, using the usual A2 and d2 for samples of five.\n\nThe tolerance comes from the customer. Loosen it and watch Capable change, while the limits stay where they are. Cpk means little until the process is in control, so find out what happened in sample 16 first. The measurements are made up.");
   });
@@ -7256,7 +7284,7 @@ ${L.join(",\n")}
     calcAt("To buy", 370, 680, "IF(Stock[On hand] < Needed, Needed - Stock[On hand], 0)");
     calcAt("Cost", 600, 680, "To buy * Stock[Unit cost]", { f: "usd" });
     calcAt("Total", 600, 890, "SUM(Cost)", { f: "usd" });
-    const d = dec("Short", 850, 680, "To buy > 0"), y = calcAt("Purchase order", 1170, 700, "YES(Short)"), s = step("Buyer", 1440, 706, "Buy {COUNT(Purchase order)} parts for {Total}");
+    const d = dec("Short", 850, 680, "To buy > 0"), y = calcAt("Purchase order", 1170, 700, "YES(Short)"), s = step2("Buyer", 1440, 706, "Buy {COUNT(Purchase order)} parts for {Total}");
     flowTo([d, y, "yes"], [y, s]);
     noteAt(1390, 24, 340, 420, "# Bill of materials\nEach level uses the one before it: what the parents need, times the quantity of each part. Screws are used at two levels, and Needed adds them up.\n\nDrag Desks and watch the change run through to the purchase order.\n\nLeft over is zero when three levels are enough. If it isn't, add a Level 4.\n\nOnly purchased parts have stock here. If finished drawers were in stock too, each level would have to take them off before the next. The figures are made up.");
   });
@@ -7676,7 +7704,7 @@ ${L.join(",\n")}
       redraw(id);
       return void say(`${now5.name} was changed while ${isData(place5) ? "the database was answering" : "it was loading"}, so what came wasn't used. Choose Refresh to ${isData(place5) ? "ask" : "load it"} again.`, 1);
     }
-    save();
+    saveSoFar();
     let f;
     const had = now5.from?.at ? tableOf(now5) : void 0;
     if (got) try {
@@ -7706,7 +7734,7 @@ ${L.join(",\n")}
       return void say(`${now5.name} is up to date. Nothing in the ${isData(now5.from) ? "database" : "file"} has changed.`);
     }
     if (!had && f.table.cols.length > 8) now5.vc = 7;
-    commit([id]);
+    changed({ ids: [id], grew: [id], keep: "apart" });
     report(now5, f, had?.rows);
   }
   function refresh(id, url) {
@@ -7830,7 +7858,7 @@ ${L.join(",\n")}
   var stuck = /* @__PURE__ */ new Map();
   var of = (sid) => Object.keys(store.lib.ws).find((i) => store.lib.ws[i].sid == sid);
   var typed2 = () => {
-    if (S && unsaved()) save();
+    if (S) saveSoFar();
   };
   var settled = async () => {
     await local();
@@ -8109,12 +8137,12 @@ ${L.join(",\n")}
     await sync();
     for (const f of leaving) await f().catch(() => {
     });
-    const left = Object.values(store.lib.ws).filter((e) => e.dirty).length;
-    if (!left) sure = false;
-    if (left && !sure) {
+    const left2 = Object.values(store.lib.ws).filter((e) => e.dirty).length;
+    if (!left2) sure = false;
+    if (left2 && !sure) {
       sure = true;
       $("signout").textContent = "Sign out anyway";
-      return say(`${left} workspace${left == 1 ? " isn't" : "s aren't"} saved to your account yet. If you sign out anyway, ${left == 1 ? "it stays" : "they stay"} in this browser until you sign in here again.`, 1);
+      return say(`${left2} workspace${left2 == 1 ? " isn't" : "s aren't"} saved to your account yet. If you sign out anyway, ${left2 == 1 ? "it stays" : "they stay"} in this browser until you sign in here again.`, 1);
     }
     try {
       const r = await fetch("sign-out", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
@@ -8124,7 +8152,7 @@ ${L.join(",\n")}
     }
     disk.others?.postMessage("out");
     try {
-      if (left) {
+      if (left2) {
         for (const id in store.lib.ws) if (!store.lib.ws[id].dirty) delete store.lib.ws[id];
         await settled();
       } else await disk.to?.forget();
@@ -8429,6 +8457,7 @@ ${L.join(",\n")}
         if (!now5?.far) return;
         const has2 = new Set(q.cols.map((c) => c.name)), had = new Set(f.cols.map((c) => c.name)), gone3 = f.cols.filter((c) => !has2.has(c.name)).map((c) => c.name), added = q.cols.filter((c) => !had.has(c.name)).map((c) => c.name);
         news = (gone3.length ? ` The table no longer has ${gone3.join(", ")}.` : "") + (added.length ? ` New: ${added.join(", ")}.` : "");
+        saveSoFar();
         now5.far = farOf(base, f, q);
         delete lookOf(now5).sample;
         changed({ what: "text", ids: [id], keep: "quietly" });
@@ -8438,6 +8467,7 @@ ${L.join(",\n")}
         why4 = e.message;
         const now5 = store.lib.cur == here2 ? B(id) : void 0;
         if (!now5?.far) return;
+        saveSoFar();
         now5.far = { ...now5.far, bad: { at: Date.now(), why: why4.slice(0, 400) } };
         changed({ what: "text", ids: [id], keep: "quietly" });
         return void say(`${b.name}: ${why4}`, 1);
@@ -10044,7 +10074,7 @@ ${SAFE2}`
         return at4;
       };
     }, ends = next3("endobj"), streams = next3("stream"), closes = next3("endstream");
-    let left = PACKED, packed = 2 * b.length;
+    let left2 = PACKED, packed = 2 * b.length;
     for (const [i, { id, from }] of L.entries()) {
       const stop4 = Math.min(ends(from), L[i + 1]?.at ?? t.length), stream = streams(from), head2 = plain4(t.slice(from, Math.min(stop4, stream)));
       if (PAGE.test(head2)) {
@@ -10054,8 +10084,8 @@ ${SAFE2}`
       if (!/\/Type\s*\/ObjStm/.test(head2) || stream >= stop4) continue;
       const s = stream + (t[stream + 6] == "\r" ? 8 : 7), e = Math.min(closes(s), b.length);
       if ((packed -= e - s) < 0) return null;
-      const o = await unpack(b.subarray(s, e), left);
-      if ((left -= o.length) < 0) return null;
+      const o = await unpack(b.subarray(s, e), left2);
+      if ((left2 -= o.length) < 0) return null;
       const n2 = +(/\/N\s+(\d+)/.exec(head2)?.[1] ?? 0), first3 = +(/\/First\s+(\d+)/.exec(head2)?.[1] ?? 0), at4 = o.slice(0, first3).trim().split(/\s+/).map(Number);
       if (at4.length < 2 * n2 || at4.some((x, i2) => !Number.isInteger(x) || i2 > 2 && i2 % 2 && x < at4[i2 - 2]) || n2 && first3 + at4[2 * n2 - 1] >= o.length) return null;
       for (let i2 = 0; i2 < n2; i2++) if (PAGE.test(plain4(o.slice(first3 + at4[2 * i2 + 1], i2 + 1 < n2 ? first3 + at4[2 * i2 + 3] : void 0)))) pages.add(at4[2 * i2]);
@@ -10287,7 +10317,7 @@ ${SAFE2}`
     if (ai.off && store.watching()) return;
     if (no2 && !stopped) look3();
     if (stopped) return void say(`Stopped ${now5.name}. ${mayCost(by2)}`);
-    save();
+    saveSoFar();
     if (!got) {
       now5.ai.bad = { at: Date.now(), why: no2.slice(0, 400) };
       changed({ ids: [id], grew: [id], keep: "quietly" });
@@ -10296,7 +10326,7 @@ ${SAFE2}`
     if (marked(now5).form != sent2.form) return void say(`What ${now5.name} should give was changed while it was running, so the answer wasn't used. Press Run again.`, 1);
     take(now5, q, got.answer, sent2, got.model, got.cost);
     if (now5.ai.ask == ask6 && !typing(id)) delete now5.ai.open;
-    commit([id]);
+    changed({ ids: [id], grew: [id], keep: "apart" });
     if (!now5.ai.odd) say(`${now5.name} has its answer.`);
   }
   var running2 = /* @__PURE__ */ new Map();
@@ -10311,7 +10341,7 @@ ${SAFE2}`
   async function runRows(b, q, few) {
     const id = b.id, here2 = store.lib.cur, sent2 = marked(b), v = version(b), L = groups2(q), by2 = ai.standing?.pays, prices = ai.standing?.blocks, top2 = chosen(b)?.price ?? prices?.top, go5 = { done: 0, of: q.each.rows.length, cost: 0, most: top2 ? mostCost(q, top2) : null };
     save();
-    const step3 = { from: store.last };
+    const step4 = { step: null };
     let why4 = "", changedNow = false, stopped = false, none = 0, unsure = false;
     const now5 = () => store.lib.cur == here2 ? B(id) : void 0;
     const seen6 = lookOf(b), name = b.name;
@@ -10340,12 +10370,13 @@ ${SAFE2}`
             changedNow = true;
             return;
           }
+          saveSoFar();
           if (got.cost == null) unsure = true;
           go5.cost += got.cost ?? 0;
           none += takeRows(a2, g, got.answer, v, sent2, got.model, unsure ? null : go5.cost);
           go5.done += g.each.rows.length;
           changed({ what: "cells", ids: [id] });
-          saveOnto(step3);
+          saveOnto(step4);
           redraw(id);
         }
       };
@@ -10361,12 +10392,14 @@ ${SAFE2}`
     }
     if (store.watching()) return void redraw(id);
     if (why4) look3();
+    saveSoFar();
+    const on = !!step4.step && store.undo.at(-1) == step4.step;
     if (why4) a.ai.bad = { at: Date.now(), why: why4.slice(0, 400) };
     fresh();
     const t = todo(a);
     if (!why4 && !stopped && !changedNow && !few && !none && t && !t.rows.length && !typing(id)) delete a.ai.open;
-    changed({ ids: [id], grew: [id], keep: step3.step ? false : "quietly" });
-    if (step3.step) saveOnto(step3);
+    changed({ ids: [id], grew: [id], keep: on ? false : "quietly" });
+    if (on) saveOnto(step4);
     const n2 = (k) => `${fmt(k, "int")} row${k == 1 ? "" : "s"}`, so = t ? `${fmt(t.done, "int")} of ${n2(t.n)} have answers.` : "";
     if (why4) return void say(`${a.name} couldn't finish. ${why4} ${so}`, 1);
     if (changedNow) return void say(`${a.name} was changed while it was running, so it stopped. ${so} Press Run to go on.`, 1);
@@ -10596,7 +10629,7 @@ ${SAFE2}`
   });
 
   // src/input/import.ts
-  var step2 = null;
+  var step3 = null;
   var working = null;
   var here = "";
   var box2 = $("readbox");
@@ -10607,17 +10640,17 @@ ${SAFE2}`
   };
   var WATCHING2 = "This is someone else's turn, or you can only look, so nothing can be brought in here.";
   function foot() {
-    const go5 = step2?.go() ?? "", b = $("readgo");
-    if (!working) b.textContent = go5 || step2?.idle || "";
+    const go5 = step3?.go() ?? "", b = $("readgo");
+    if (!working) b.textContent = go5 || step3?.idle || "";
     b.hidden = !b.textContent;
     b.disabled = !go5 || !!working;
     keepWidth(b, !!working);
     $("readno").textContent = working ? "Stop" : "Cancel";
-    $("readbusy").textContent = working ? step2?.busy ?? "Working…" : "";
+    $("readbusy").textContent = working ? step3?.busy ?? "Working…" : "";
   }
   function show4(s) {
-    if (step2?.gone != s.gone) step2?.gone?.();
-    step2 = s;
+    if (step3?.gone != s.gone) step3?.gone?.();
+    step3 = s;
     $("readh").textContent = s.title;
     $("readsay").innerHTML = s.about;
     draw3(s.html);
@@ -10631,18 +10664,18 @@ ${SAFE2}`
     } else box2.scrollTop = 0;
   }
   function draw3(html) {
-    const on = document.activeElement?.id, at4 = inside.querySelector(".orig"), top2 = at4?.scrollTop ?? 0, left = at4?.scrollLeft ?? 0;
+    const on = document.activeElement?.id, at4 = inside.querySelector(".orig"), top2 = at4?.scrollTop ?? 0, left2 = at4?.scrollLeft ?? 0;
     inside.innerHTML = html;
     const now5 = inside.querySelector(".orig");
     if (now5) {
       now5.scrollTop = top2;
-      now5.scrollLeft = left;
+      now5.scrollLeft = left2;
     }
     if (on && inside.querySelector(`[id="${on}"]`)) $(on).focus({ preventScroll: true });
   }
   $("readform").onsubmit = async (e) => {
     e.preventDefault();
-    const s = step2;
+    const s = step3;
     if (!s || working || !s.go()) return;
     if (store.watching()) return bad(WATCHING2);
     const stop4 = working = new AbortController();
@@ -10654,10 +10687,10 @@ ${SAFE2}`
     } catch (x) {
       no2 = x.message;
     }
-    const left = stop4.signal.aborted;
+    const left2 = stop4.signal.aborted;
     if (no2) stop4.abort();
     if (working == stop4) working = null;
-    if (left || step2 != s || !box2.open) return;
+    if (left2 || step3 != s || !box2.open) return;
     if (no2) {
       foot();
       return bad(no2);
@@ -10676,23 +10709,23 @@ ${SAFE2}`
   box2.addEventListener("close", () => {
     working?.abort();
     working = null;
-    step2?.gone?.();
-    step2 = null;
+    step3?.gone?.();
+    step3 = null;
     inside.innerHTML = "";
     backToFile();
   });
   inside.addEventListener("change", (e) => {
-    step2?.change?.(e);
+    step3?.change?.(e);
     foot();
   });
   inside.addEventListener("input", () => {
-    step2?.typed?.();
+    step3?.typed?.();
     foot();
   });
   inside.addEventListener("click", (e) => {
     const t = e.target.closest("button");
     if (t) {
-      step2?.click?.(t);
+      step3?.click?.(t);
       foot();
     }
   });
@@ -10979,8 +11012,8 @@ ${SAFE2}`
     if (pages > PAGES) throw Error(`${f.name} has ${pages} pages. ScottBlocks reads up to ${PAGES}. Save the pages with the table as a PDF of their own, then import that.`);
     const S2 = await standing2(), o = S2?.files?.[kind];
     say("");
-    const src = URL.createObjectURL(file), gone3 = () => URL.revokeObjectURL(src), seen6 = (tall = "") => `<div class="orig${pdf ? " doc" : ""}"${tall}>${pdf ? `<iframe src="${src}#toolbar=0&navpanes=0&view=FitH" title="${esc(f.name)}"></iframe>` : `<img src="${src}" alt="${esc(f.name)}">`}</div><p class="fine"><a href="${src}" target="_blank" rel="noopener">Open it in a new tab</a></p>`, left = `<h3>The ${where}</h3>${seen6()}`;
-    if (!o) return show4({ title, about: "", html: `<div class="two"><div>${left}</div><div>${noteHtml(`<b>AI can't read this for you now.</b> ${esc(S2 ? `None of the models your administrator chose can read ${pdf ? "PDFs" : "pictures"}.` : offFor(`read a ${pdf ? "PDF" : "picture"} with AI`))}`)}${noteHtml("If you have the same data in Excel, import that instead.")}</div></div>`, go: () => "", act: () => {
+    const src = URL.createObjectURL(file), gone3 = () => URL.revokeObjectURL(src), seen6 = (tall = "") => `<div class="orig${pdf ? " doc" : ""}"${tall}>${pdf ? `<iframe src="${src}#toolbar=0&navpanes=0&view=FitH" title="${esc(f.name)}"></iframe>` : `<img src="${src}" alt="${esc(f.name)}">`}</div><p class="fine"><a href="${src}" target="_blank" rel="noopener">Open it in a new tab</a></p>`, left2 = `<h3>The ${where}</h3>${seen6()}`;
+    if (!o) return show4({ title, about: "", html: `<div class="two"><div>${left2}</div><div>${noteHtml(`<b>AI can't read this for you now.</b> ${esc(S2 ? `None of the models your administrator chose can read ${pdf ? "PDFs" : "pictures"}.` : offFor(`read a ${pdf ? "PDF" : "picture"} with AI`))}`)}${noteHtml("If you have the same data in Excel, import that instead.")}</div></div>`, go: () => "", act: () => {
     }, gone: gone3 });
     const data = await base64(file), L = [{ id: "", name: "The usual model", about: o.usual, price: o.price }, ...o.models.filter((m) => m.id != o.id)];
     const ask6 = () => {
@@ -11001,7 +11034,7 @@ ${SAFE2}`
       title,
       about: "",
       busy: "Reading it. This can take most of a minute…",
-      html: `<div class="two"><div>${left}</div><div><h3>What should it look for?</h3><input id="readlook" maxlength="${LOOK}" autocomplete="off" aria-label="What should it look for?" placeholder="Leave empty to find every table">${options}${noteHtml(`<b>Best for short documents.</b> If you have the same data in Excel, import that instead. ScottBlocks can copy those values exactly.`)}<div id="readcost"></div></div></div>`,
+      html: `<div class="two"><div>${left2}</div><div><h3>What should it look for?</h3><input id="readlook" maxlength="${LOOK}" autocomplete="off" aria-label="What should it look for?" placeholder="Leave empty to find every table">${options}${noteHtml(`<b>Best for short documents.</b> If you have the same data in Excel, import that instead. ScottBlocks can copy those values exactly.`)}<div id="readcost"></div></div></div>`,
       typed: again,
       change: (e) => {
         if (e.target.name == "readmodel") again();
@@ -12282,7 +12315,7 @@ ${SAFE2}`
     }
     tree(b);
     const R2 = axis(b, "r"), C = axis(b, "c"), lines = [], seen6 = /* @__PURE__ */ new Set();
-    let bad4, some2 = 0, errors = 0, gaps = 0, none = 0, left = 0, most2 = 0, done4 = 0;
+    let bad4, some2 = 0, errors = 0, gaps = 0, none = 0, left2 = 0, most2 = 0, done4 = 0;
     for (let r = 0; r < R2.n && done4 < CELLS; r++) {
       const L = [];
       for (let c = 0; c < C.n; c++) {
@@ -12291,7 +12324,7 @@ ${SAFE2}`
         try {
           const { v, miss: miss2 } = counted(() => value(b, r, c));
           if (miss2) {
-            left++;
+            left2++;
             most2 = Math.max(most2, miss2);
           }
           if (v != null && v !== "" && v !== 0) some2++;
@@ -12317,8 +12350,8 @@ ${SAFE2}`
     const out5 = lost(b), rows2 = none == done4 ? 0 : R2.n, tie = ties(b), part = partly([b]), least = done4 < R2.n * C.n ? "At least " : "", what2 = [...seen6].join(" and ") || "nothing", notes2 = [];
     if (errors) notes2.push(`${least}${n(errors, "cell")} can't be worked out: ${bad4.message}`);
     if (rows2 && gaps && gaps < done4) notes2.push(`${least}${n(gaps, "cell")} ${gaps == 1 ? "has" : "have"} no value.`);
-    if (left == 1) notes2.push(`${n(most2, "missing value")} ${most2 == 1 ? "was" : "were"} left out.`);
-    else if (left) notes2.push(`${least}${n(left, "answer")} ${most2 == 1 ? "each leave out 1 missing value" : `leave out missing values, up to ${fmt(most2, "int")} each`}.`);
+    if (left2 == 1) notes2.push(`${n(most2, "missing value")} ${most2 == 1 ? "was" : "were"} left out.`);
+    else if (left2) notes2.push(`${least}${n(left2, "answer")} ${most2 == 1 ? "each leave out 1 missing value" : `leave out missing values, up to ${fmt(most2, "int")} each`}.`);
     if (out5) notes2.push(`${n(out5, "row")} ${out5 == 1 ? "was" : "were"} left out, because something was missing.`);
     if (tie) notes2.push(`${n(tie, "more row")} ${tie == 1 ? "ties" : "tie"} with the last one.`);
     if (part) notes2.push(part + ".");
@@ -12508,7 +12541,7 @@ ${SAFE2}`
   var shared = [];
   var place4 = "";
   var standing3 = null;
-  var soon2 = 0;
+  var soon3 = 0;
   var last = () => talk.at(-1);
   var busy4 = () => !!last()?.busy;
   var GONE3 = "ScottBlocks can't reach its server. Check your connection, then try again.";
@@ -12532,7 +12565,7 @@ ${SAFE2}`
     return o;
   }
   async function look5() {
-    clearTimeout(soon2);
+    clearTimeout(soon3);
     if (!me) return;
     try {
       const r = await fetch("ask");
@@ -12541,7 +12574,7 @@ ${SAFE2}`
     } catch {
       if (!standing3?.ready) {
         standing3 = { ready: false, says: GONE3 };
-        soon2 = window.setTimeout(() => {
+        soon3 = window.setTimeout(() => {
           if (!$("helpbox").hidden) look5();
         }, 1e4);
       }
@@ -12773,8 +12806,8 @@ ${SAFE2}`
   var notes = (k) => k.notes.map((t) => `<p class="hsay">${esc(t)}</p>`).join("");
   function offered(o) {
     const many3 = o.blocks.length > 1, b = o.change != null ? B(o.change) : void 0;
-    const f = o.blocks.map((p) => `<p class="aqf">${o.change == null ? `<b>${esc(p.name)}</b> ` : ""}<code>${esc(p.formula)}</code></p>`).join(""), both = o.was != null && !o.done;
-    return `${both ? "" : f}${both ? `<h4>${esc(b?.name ?? "")} now</h4><p class="aqf"><code>${esc(o.old ?? "")}</code></p>${typeof o.was == "string" ? `<p>${esc(o.was)}</p>` : picture(o.was)}<h4>With the new formula</h4>${f}` : `<h4>Worked out by ScottBlocks</h4>`}${picture(o.look)}${notes(o.look)}` + (o.done ? `<p><b>${esc(o.done)}</b></p>` : store.watching() ? `<p>${CANT}</p>` : `${o.usedBy ? `<p>${o.usedBy} other block${o.usedBy == 1 ? " uses" : "s use"} this one, and will change too.</p>` : ""}<div class="aqb">${btn("add", o.change != null ? "Use new formula" : many3 ? "Add blocks" : "Add block", true)}${btn("again", "Change it")}</div>`);
+    const f = o.blocks.map((p) => `<p class="aqf">${o.change == null ? `<b>${esc(p.name)}</b> ` : ""}<code>${esc(p.formula)}</code></p>`).join(""), both2 = o.was != null && !o.done;
+    return `${both2 ? "" : f}${both2 ? `<h4>${esc(b?.name ?? "")} now</h4><p class="aqf"><code>${esc(o.old ?? "")}</code></p>${typeof o.was == "string" ? `<p>${esc(o.was)}</p>` : picture(o.was)}<h4>With the new formula</h4>${f}` : `<h4>Worked out by ScottBlocks</h4>`}${picture(o.look)}${notes(o.look)}` + (o.done ? `<p><b>${esc(o.done)}</b></p>` : store.watching() ? `<p>${CANT}</p>` : `${o.usedBy ? `<p>${o.usedBy} other block${o.usedBy == 1 ? " uses" : "s use"} this one, and will change too.</p>` : ""}<div class="aqb">${btn("add", o.change != null ? "Use new formula" : many3 ? "Add blocks" : "Add block", true)}${btn("again", "Change it")}</div>`);
   }
   var holds2 = (n2) => {
     try {
@@ -13130,9 +13163,7 @@ ${SAFE2}`
   var at3 = null;
   var lost2 = false;
   var open2 = () => store.lib.ws[store.lib.cur];
-  var typed4 = () => {
-    if (unsaved()) save();
-  };
+  var typed4 = saveSoFar;
   var watching = () => !!open2()?.shared && editing != store.lib.cur;
   var why3 = () => {
     const e = open2(), t = at3?.turn;

@@ -1,0 +1,16 @@
+Parent,Part,Quantity
+Desk,Top,1
+Desk,Leg,4
+Desk,Drawer,2
+Desk,Screw,16
+Bookcase,Shelf,5
+Bookcase,Side,2
+Bookcase,Screw,20
+Drawer,Front,1
+Drawer,Runner,2
+Drawer,Screw,8
+Front,Board,1
+Front,Knob,1
+Top,Board,3
+Shelf,Board,1
+Side,Board,2
