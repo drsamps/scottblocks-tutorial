@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Your first blocks</title>
+<meta name="description" content="A short ScottBlocks warm-up: units, prices and revenue, and what happens when a price is missing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="lesson">
+<header class="top"><b>ScottBlocks</b><a href="index.html">Overview</a><a href="reorder-points.html">Next: Reorder points</a></header>
+
+<section class="band desk">
+<h1>Your first blocks</h1>
+<p class="lead">You will multiply units by prices with one formula, then see what ScottBlocks does when a price is missing.</p>
+<p class="go"><a href="app/index.html" target="_blank">Open ScottBlocks in a new tab</a></p>
+</section>
+
+<section class="band">
+<ol class="steps">
+<li><div><h3>Start with an empty workspace</h3><p>In ScottBlocks, choose <b>File</b>, then <b>New blank</b>.</p></div></li>
+
+<li><div><h3>Paste the units</h3><p>Copy this table. Go back to ScottBlocks and press Ctrl+V, or ⌘V on a Mac. Don't click the workspace first.</p>
+<table id="units"><tr><th></th><th>Units</th></tr><tr><td>Desks</td><td>12</td></tr><tr><td>Chairs</td><td>40</td></tr><tr><td>Lamps</td><td>25</td></tr></table>
+<p><button data-copy="units">Copy units</button></p>
+<p class="see">You have a block called <b>Units</b>.</p>
+<p class="stuck">If an empty block appeared as well, choose <b>Undo</b> until it is gone, and paste again.</p></div></li>
+
+<li><div><h3>Paste the prices</h3><p>Copy this table, click an empty place in the workspace, and paste. The rows are in a different order.</p>
+<table id="price"><tr><th></th><th>Price</th></tr><tr><td>Lamps</td><td>$35</td></tr><tr><td>Desks</td><td>$250</td></tr><tr><td>Chairs</td><td>$80</td></tr></table>
+<p><button data-copy="price">Copy prices</button></p></div></li>
+
+<li><div><h3>Calculate the revenue</h3><p>Choose <b>Block</b> on the toolbar and drag a box on an empty place. In <b>Name</b>, type <code>Revenue</code>. In the <b>=</b> box, type this and press Enter:</p>
+<pre><code>Units * Price</code></pre>
+<p class="see">Desks 3,000, Chairs 3,200 and Lamps 875. Each row found its own price, though the lists were in different orders.</p>
+<p class="stuck">If the block you had before changes instead, your drag didn’t make a new one. Choose <b>Undo</b> until it is back, and start the drag on the dots, away from other blocks.</p>
+<figure><img src="pictures/first-revenue.png" width="1000" height="640" alt="Units, Price and Revenue blocks. Revenue has the formula Units times Price."></figure></div></li>
+
+<li><div><h3>Add a total</h3><p>With Revenue selected, open <b>Labels &amp; options</b> and set <b>Bottom edge</b> to <b>Total</b>.</p><p class="see">The total is 7,075.</p></div></li>
+
+<li><div><h3>Sell something with no price</h3><p>Click the last number in Units and press Enter to add a row. Type <code>Rugs</code> as its label, on the left, and <code>18</code> as its value. Then click the title of Revenue.</p>
+<p class="see">Revenue has a Rugs row that starts "no Rugs in". The line above the workspace says "Price has no entry for Rugs." The total is still 7,075, with a red mark beside it.</p>
+<figure><img src="pictures/first-gap.png" width="1000" height="640" alt="Revenue shows a message in the Rugs row instead of a number, and the total has a red mark."></figure>
+<p>ScottBlocks didn't treat the missing price as zero. It showed you the gap.</p></div></li>
+
+<li><div><h3>Fill the gap</h3><p>Click the last number in Price, press Enter, and add <code>Rugs</code> at <code>$60</code>.</p><p class="see">Rugs becomes 1,080, and the total 8,155.</p></div></li>
+</ol>
+</section>
+
+<section class="band desk"><div class="ask"><h2>A question to assign</h2><p style="margin-top:12px">Suppose the missing price had counted as zero. What would the total have said, and how would anyone have found the mistake?</p></div>
+<p style="margin-top:28px"><a href="reorder-points.html">Next: Reorder points</a></p></section>
+<script src="copy.js"></script>
+</body></html>

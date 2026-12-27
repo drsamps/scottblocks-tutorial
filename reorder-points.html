@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reorder points lesson</title>
+<meta name="description" content="A ScottBlocks lesson: turn 100 rows of sales into reorder points, safety stock and a list of what to order now.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="lesson">
+<header class="top"><b>ScottBlocks</b><a href="index.html">Overview</a><a href="first-blocks.html">Warm-up</a></header>
+
+<section class="band desk">
+<h1>Reorder points</h1>
+<p class="lead">A furniture shop sells five items. You will turn 20 days of sales into a list of what to order today. If ScottBlocks is new to you, do the <a href="first-blocks.html">warm-up</a> first.</p>
+<p class="go"><a href="app/index.html" target="_blank">Open ScottBlocks in a new tab</a><a href="data/Sales.csv" download>Download Sales.csv</a></p>
+<p>An item should be reordered when its stock falls to its <b>reorder point</b>: what will sell while you wait for the delivery, plus some <b>safety stock</b> in case sales run high.</p>
+</section>
+
+<section class="band">
+<ol class="steps">
+<li><div><h3>Bring in the sales</h3><p>Choose <b>File</b>, then <b>New blank</b>. Then choose <b>File</b>, <b>Import a file…</b>, and pick the <b>Sales.csv</b> you downloaded.</p>
+<p class="see">A block called <b>Sales</b> with 100 rows, one for each item on each day.</p></div></li>
+
+<li><div><h3>Add the items</h3><p>Copy this table, click an empty place in the workspace, and paste. Then change its <b>Name</b> at the top from Pasted to <code>Items</code>.</p>
+<table id="items"><tr><th></th><th>Lead time</th><th>On hand</th></tr><tr><td>Desk</td><td>9</td><td>150</td></tr><tr><td>Chair</td><td>4</td><td>150</td></tr><tr><td>Lamp</td><td>6</td><td>260</td></tr><tr><td>Rug</td><td>14</td><td>90</td></tr><tr><td>Shelf</td><td>5</td><td>95</td></tr></table>
+<p><button data-copy="items">Copy items</button></p>
+<p>Lead time is how many days a delivery takes.</p>
+<figure><img src="pictures/reorder-data.png" width="1240" height="960" alt="The Sales block with 100 rows, and the Items block below it."></figure></div></li>
+
+<li><div><h3>Find the usual daily sales</h3><p>Choose <b>Block</b> and drag a box on an empty place. Name it <code>Daily sales</code>, type this in the <b>=</b> box, and press Enter:</p>
+<pre><code>AVGBY(Sales[Units], Sales[Item])</code></pre>
+<p class="see">Desk 12.05, Chair 39.45, Lamp 22.9, Rug 8.25 and Shelf 14.6.</p>
+<p class="stuck">If the block you had before changes instead, your drag didn’t make a new one. Choose <b>Undo</b> until it is back, and start the drag on the dots, away from other blocks.</p></div></li>
+
+<li><div><h3>Find how much sales vary</h3><p>Make another block the same way. If you run out of room, scroll, or move a block by dragging its title.</p>
+<p>Name it <code>Variation</code>:</p>
+<pre><code>STDEVBY(Sales[Units], Sales[Item])</code></pre>
+<p class="see">Desk 2.78, Chair 8.43, Lamp 12.79, Rug 1.92 and Shelf 3.41. This is the standard deviation. Lamp sales jump around the most.</p></div></li>
+
+<li><div><h3>Choose how safe to be</h3><p>Make a small block, one cell in size. Name it <code>z</code>, and type <code>1.645</code> in its cell. Click its title, then choose <b>Add slider</b>.</p>
+<p>If daily sales are roughly normal, 1.645 means stock should last through about 95 of every 100 deliveries.</p>
+<p class="stuck">If <b>Add slider</b> isn't there, the block has more than one cell. Drag its red corner until one is left.</p></div></li>
+
+<li><div><h3>Work out the safety stock</h3><p>Make a block named <code>Safety stock</code>:</p>
+<pre><code>z * Variation * SQRT(Items[Lead time])</code></pre>
+<p class="see">Desk 13.72, Chair 27.74, Lamp 51.53, Rug 11.79 and Shelf 12.54.</p></div></li>
+
+<li><div><h3>Work out the reorder point</h3><p>Make a block named <code>Reorder point</code>:</p>
+<pre><code>Daily sales * Items[Lead time] + Safety stock</code></pre>
+<p class="see">Desk 122.17, Chair 185.54, Lamp 188.93, Rug 127.29 and Shelf 85.54.</p>
+<figure><img src="pictures/reorder-point.png" width="1240" height="960" alt="The workspace with Daily sales, Variation, z, Safety stock and Reorder point. Your blocks may sit in other places."></figure>
+<p class="stuck">Your blocks may sit in other places. That doesn't change the answers.</p></div></li>
+
+<li><div><h3>Decide what to order</h3><p>Choose <b>Flow</b>, then <b>Decision</b>, and click the title of Items. In <b>Test</b> at the top, type this and press Enter:</p>
+<pre><code>Items[On hand] &lt;= Reorder point</code></pre>
+<p>Two new blocks list the items that pass and the items that don't. Click the title of <b>Decision yes</b> and rename it <code>Order now</code>.</p>
+<p class="see">2 yes, 3 no. Order now lists Chair and Rug.</p></div></li>
+
+<li><div><h3>See the whole dataflow</h3><p>Choose <b>Arrange</b>, then <b>Organize by flow</b>. Then choose <b>Move</b>, then <b>Arrows</b>, and click the title of Reorder point.</p>
+<p class="see">Red arrows lead back to everything the reorder point depends on.</p>
+<figure><a href="pictures/reorder-arrows.png"><img src="pictures/reorder-arrows.png" width="1240" height="960" alt="The blocks laid out from left to right. Red arrows run from Sales, Items and z through to Reorder point, and on to the decision."></a></figure></div></li>
+
+<li><div><h3>Ask what if</h3><p>Drag the z slider slowly to the right and watch Order now. For small moves, click the slider and use the arrow keys.</p>
+<p class="see">At 2.9, Shelf joins the list. Being that safe means ordering a third item today.</p>
+<p>Type <code>1.645</code> back in z. Now suppose a new supplier delivers rugs in 7 days. In Items, change Rug's lead time from 14 to <code>7</code>.</p>
+<p class="see">Rug's reorder point falls from 127.29 to 66.09, and it leaves the list.</p></div></li>
+
+<li><div><h3>Keep your work</h3><p>Choose <b>File</b>, then <b>Download ScottBlocks file</b>. You can hand that file in, or open it later on any computer.</p></div></li>
+</ol>
+</section>
+
+<section class="band desk"><div class="ask"><h2>Questions to assign</h2>
+<ol style="margin-top:14px;padding-left:24px"><li>Lamps sell fewer units a day than chairs, but need more safety stock. Which two numbers explain it?</li>
+<li>Halving Rug's lead time cut its reorder point almost in half. Did it cut its safety stock in half too? Why or why not?</li>
+<li>The shop can afford to be safer with only one item. Which would you choose, and what else would you want to know first?</li></ol></div>
+<p style="margin-top:28px">The app has a fuller version with costs. Choose <b>File</b>, <b>Examples library</b>, then <b>Reorder points</b>.</p></section>
+<script src="copy.js"></script>
+</body></html>

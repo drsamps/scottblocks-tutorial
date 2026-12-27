@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ScottBlocks for teaching analytics</title>
+<meta name="description" content="Supply chain examples and short lessons for professors who teach data analytics: reorder points, forecasts, a bill of materials and a control chart, built as dataflows students can read.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><b>ScottBlocks</b><a href="#examples">Examples</a><a href="#lessons">Lessons</a><a href="#course">For your course</a></header>
+
+<section class="band desk">
+<h1>Analytics your students can see and follow</h1>
+<p class="lead">ScottBlocks is a spreadsheet made of named blocks instead of a grid. Students solve a business problem by building a dataflow: sales feed an average, the average feeds a reorder point, and the reorder point decides what to buy.</p>
+<p class="go"><a href="app/index.html">Open ScottBlocks</a><a href="reorder-points.html">Build this one yourself</a></p>
+<figure><a href="pictures/dataflow.png"><img src="pictures/dataflow.png" width="1220" height="475" alt="A dataflow. Sales, items and a z slider lead by red arrows to safety stock and reorder points, then to a decision that splits the items into two to order now and three that can wait."></a>
+<figcaption>Which items need ordering today? The red arrows show everything the selected block, Reorder point, depends on. Every picture on this page comes from the working app. The company and its figures are made up.</figcaption></figure>
+</section>
+
+<section class="band">
+<h2>The formula says what it means</h2>
+<p class="lead">Here is the same reorder point in a typical spreadsheet and in ScottBlocks.</p>
+<div class="two">
+<div><h3>Typical spreadsheet, copied down five rows</h3><pre><code>=AVERAGEIF($B$2:$B$101,F2,$C$2:$C$101)*G2
+ +$K$1*STDEV.S(FILTER($C$2:$C$101,
+ $B$2:$B$101=F2))*SQRT(G2)</code></pre></div>
+<div><h3>ScottBlocks, written once for the whole block</h3><pre><code>Daily sales * Items[Lead time] + Safety stock</code></pre></div>
+</div>
+<p style="margin-top:20px">Spreadsheets can use names and helper columns too. In ScottBlocks, every block has a name from the start, and each step of the reasoning is a block of its own. You can point to a step, ask what feeds it, and see where a student went wrong.</p>
+</section>
+
+<section class="band desk" id="examples">
+<h2>Four supply chain problems, ready to open</h2>
+<p class="lead">All four are in the app. Choose <b>File</b>, then <b>Examples library</b>. Each opens as a copy, so nobody can break the original.</p>
+
+<article class="case">
+<h2>Reorder points: what the last few points of service cost</h2>
+<ul class="flow"><li class="d">Sales</li><li class="f">Daily sales and Variation</li><li class="f">Safety stock</li><li class="f">Reorder point</li><li class="q">Running low?</li><li class="f">Order now</li></ul>
+<figure><a href="pictures/case-reorder.png"><img loading="lazy" src="pictures/case-reorder.png" width="748" height="904" alt="A service slider at 95 percent, the cost of each service level from 90 to 99, and a line graph that climbs faster toward 99 percent."></a>
+<figcaption>Going from 95 to 99 percent service raises the money tied up in safety stock from $6,725 to $9,509.</figcaption></figure>
+<div class="two">
+<div><h3>What students learn</h3><p>Demand during the lead time, safety stock, and the trade-off between service and cost. They drag the service level and see every item's reorder point move.</p></div>
+<div><h3>Compared with a spreadsheet</h3><p>The curve is usually a separate table built by hand. Here it uses the same sales and lead times as the rest, so it changes with them.</p></div>
+<div class="ask"><h3>A question to assign</h3><p>Lamps sell fewer units a day than chairs, but need nearly twice the safety stock. Why?</p></div>
+</div></article>
+
+<article class="case">
+<h2>Forecasting: five methods, tested on the same eight quarters</h2>
+<ul class="flow"><li class="d">Demand</li><li class="f">Five forecasts</li><li class="f">Miss</li><li class="f">Score</li><li class="q">Does the season matter?</li><li class="s">Forecast 541</li></ul>
+<figure><a href="pictures/case-forecasts.png"><img loading="lazy" src="pictures/case-forecasts.png" width="1228" height="708" alt="A score for each of five forecasting methods, a bar graph of the scores, a line graph of actual demand against two forecasts, and a decision that picks the seasonal method."></a>
+<figcaption>Last year's quarter with growth added misses by 19 chairs on average. Repeating the last quarter misses by 112.</figcaption></figure>
+<div class="two">
+<div><h3>What students learn</h3><p>Moving averages, exponential smoothing and seasonal forecasts, and why a forecast is judged on quarters it hasn't seen. They drag Alpha and find that smoothing alone never catches the season.</p></div>
+<div><h3>Compared with a spreadsheet</h3><p>Each method is one named block with one formula, such as <code>Last year * Growth</code>. Quarters with no forecast yet stay missing. They don't become zeros that spoil the averages.</p></div>
+<div class="ask"><h3>A question to assign</h3><p>Choosing the Alpha that scores best on the test quarters is a kind of peeking. How could you choose it fairly?</p></div>
+</div></article>
+
+<article class="case">
+<h2>Bill of materials: from ten desks to a purchase order</h2>
+<ul class="flow"><li class="d">BOM and Orders</li><li class="f">Level 1</li><li class="f">Level 2</li><li class="f">Level 3</li><li class="f">Needed</li><li class="q">Short?</li><li class="s">Buy 3 parts for $430</li></ul>
+<figure><a href="pictures/case-parts.png"><img loading="lazy" src="pictures/case-parts.png" width="1734" height="954" alt="A bill of materials worked out over three levels, compared with stock, and turned into a purchase order for three parts costing 430 dollars."></a>
+<figcaption>Ten desks and four bookcases need 400 screws: 240 used directly, and 160 inside the drawers.</figcaption></figure>
+<div class="two">
+<div><h3>What students learn</h3><p>How orders for products become orders for parts, one level at a time, and how stock on hand turns needs into purchases.</p></div>
+<div><h3>Compared with a spreadsheet</h3><p>Each level is the same short idea: what the parents need, times the quantity of each part. The levels sit side by side, and <b>Left over</b> shows zero when there are enough of them.</p></div>
+<div class="ask"><h3>A question to assign</h3><p>What would the buyer order if you counted only the screws listed directly under desks and bookcases? What would happen on the shop floor?</p></div>
+</div></article>
+
+<article class="case">
+<h2>Control chart: is the saw in control, and is it good enough?</h2>
+<ul class="flow"><li class="d">Legs</li><li class="f">Average and Range</li><li class="f">Limits</li><li class="g">X-bar chart</li><li class="q">In control?</li><li class="f">Investigate</li></ul>
+<figure><a href="pictures/case-quality.png"><img loading="lazy" src="pictures/case-quality.png" width="788" height="532" alt="An X-bar chart of 20 samples with its limits. Sample 16 falls below the lower limit, and a decision sends it to a block called Investigate."></a>
+<figcaption>Five table legs in each of 20 samples. Sample 16 averages 449.02 mm, below the lower limit of 449.32.</figcaption></figure>
+<div class="two">
+<div><h3>What students learn</h3><p>Where control limits come from, what to do when a point falls outside them, and how being in control differs from meeting the customer's tolerance.</p></div>
+<div><h3>Compared with a spreadsheet</h3><p>The chart is only half the work. Here the same limits also drive the decision, which picks out the samples to investigate.</p></div>
+<div class="ask"><h3>A question to assign</h3><p>Loosen the tolerance from 2 to 3, and the process becomes "capable". Did the saw get any better?</p></div>
+</div></article>
+</section>
+
+<section class="band">
+<h2>Three ideas do most of the work</h2>
+<div class="two" style="margin-top:24px">
+<div><h3>Blocks have names</h3><p>Formulas use them, so <code>Units * Price</code> can be read aloud. There is nothing to copy down.</p></div>
+<div><h3>Rows match by label</h3><p>Two lists in different orders still give the right answer, because Desks finds Desks.</p></div>
+<div><h3>Missing is never zero</h3><p>If a price is missing, the answer says so, and the total says how many it left out.</p></div>
+</div>
+</section>
+
+<section class="band desk" id="lessons">
+<h2>Lessons</h2>
+<p class="lead">Each one ends with something the student made and a question to assign.</p>
+<div class="two">
+<div><h3><a href="first-blocks.html">Warm-up: your first blocks</a></h3><p>Units, prices and revenue, and what happens when a price is missing.</p></div>
+<div><h3><a href="reorder-points.html">Reorder points</a></h3><p>Do the warm-up first. From 100 rows of sales to a list of what to order now.</p></div>
+</div>
+</section>
+
+<section class="band" id="course">
+<h2>For your course</h2>
+<div class="two" style="margin-top:24px">
+<div><h3>Nothing to install</h3><p>It runs in a web browser, best on a laptop or larger screen. There is no account to make.</p></div>
+<div><h3>Work stays with the student</h3><p>It is saved in their own browser. To keep it, move it or hand it in, they choose <b>File</b>, then <b>Download ScottBlocks file</b>.</p></div>
+<div><h3>Excel in and out</h3><p>Excel and CSV files bring in values. Exporting to Excel gives working formulas where Excel can match them.</p></div>
+<div><h3>More examples</h3><p>The library has 15, including loan approval, break-even price, grading a class and an expense review.</p></div>
+<div><h3>What this copy leaves out</h3><p>AI blocks, sharing and databases need a server, so they don't run here.</p></div>
+<div><h3>It is an early version</h3><p>ScottBlocks is rebuilt from a 1990 Pascal program, and it is still changing. Try an assignment yourself before you give it to a class.</p></div>
+</div>
+</section>
+</body></html>
