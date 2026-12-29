@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The best product mix lesson</title>
+<meta name="description" content="A ScottBlocks lesson: find how many desks, chairs and lamps earn the most from limited wood and labor, and what one more hour is worth.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="lesson">
+<header class="top"><b>ScottBlocks</b><a href="index.html">Overview</a><a href="index.html#best">Finding the best plan</a></header>
+
+<section class="band desk">
+<h1>The best product mix</h1>
+<p class="lead">A workshop makes desks, chairs and lamps. Wood, labor and finishing time are limited. You will find the mix that earns the most, and what one more hour of labor is worth.</p>
+<p class="go"><a href="app/index.html" target="_blank">Open ScottBlocks in a new tab</a></p>
+<p>If ScottBlocks is new to you, do the <a href="first-blocks.html">warm-up</a> first.</p>
+<p><button data-film="app/help/finding-the-best-plan.gif" data-says="Trial numbers are typed in Make and Profit follows. Then Solve is pressed, and the best plan appears: 16 desks, no chairs and 36 lamps for $3,920.">▶ Watch how (18 seconds)</button></p>
+</section>
+
+<section class="band">
+<ol class="steps">
+<li><div><h3>Start with a guess</h3><p>Choose <b>File</b>, then <b>New blank</b>. Copy this table and paste it straight away, without clicking first:</p>
+<table id="make"><tr><th></th><th>Make</th></tr><tr><td>Desks</td><td>10</td></tr><tr><td>Chairs</td><td>10</td></tr><tr><td>Lamps</td><td>20</td></tr></table>
+<p><button data-copy="make">Copy make</button></p><p class="see">A block called <b>Make</b>. These are the numbers you get to choose, so any guess will do.</p></div></li>
+
+<li><div><h3>Add what each one earns</h3><p>Copy this table, click an empty place in the workspace, and paste.</p>
+<table id="profit"><tr><th></th><th>Profit each</th></tr><tr><td>Desks</td><td>$110</td></tr><tr><td>Chairs</td><td>$40</td></tr><tr><td>Lamps</td><td>$60</td></tr></table>
+<p><button data-copy="profit">Copy profit</button></p></div></li>
+
+<li><div><h3>Add what each one uses</h3><p>Copy, click an empty place and paste. Then change its <b>Name</b> at the top from Pasted to <code>Needs</code>.</p>
+<table id="needs"><tr><th></th><th>Wood</th><th>Labor</th><th>Finishing</th></tr><tr><td>Desks</td><td>8</td><td>3</td><td>3</td></tr><tr><td>Chairs</td><td>6</td><td>2</td><td>3</td></tr><tr><td>Lamps</td><td>2</td><td>2</td><td>1</td></tr></table>
+<p><button data-copy="needs">Copy needs</button></p><p>One desk takes 8 of wood, 3 hours of labor and 3 hours of finishing.</p></div></li>
+
+<li><div><h3>Add what there is</h3><p>Copy, click an empty place and paste.</p>
+<table id="available"><tr><th></th><th>Available</th></tr><tr><td>Wood</td><td>200</td></tr><tr><td>Labor</td><td>120</td></tr><tr><td>Finishing</td><td>140</td></tr></table>
+<p><button data-copy="available">Copy available</button></p></div></li>
+
+<li><div><h3>Work out the profit</h3><p>Choose <b>Block</b> and drag a box on an empty place. Name it <code>Profit</code>, type this in the <b>=</b> box, and press Enter:</p>
+<pre><code>SUM(Make * Profit each)</code></pre><p>To show it in dollars, open <b>Block options</b>, then <b>Numbers and totals</b>. Beside <b>Numbers</b>, choose <b>Dollars</b>.</p>
+<p class="see">Your guess earns $2,700.00.</p><p class="stuck">If the block you had before changes instead, your drag didn’t make a new one. Choose <b>Undo</b> until it is back, and start the drag on the dots, away from other blocks.</p></div></li>
+
+<li><div><h3>Work out what you use</h3><p>Make another block the same way. Name it <code>Used</code>:</p>
+<pre><code>COLSUM(Make * Needs)</code></pre><p class="see">Wood 180, Labor 90 and Finishing 80. COLSUM adds down each column, so there is one total for each thing you use up.</p><figure><img src="pictures/mix-blocks.png" width="1240" height="960" alt="Six blocks: Make, Profit each, Needs, Available, Profit at 2,700 dollars, and Used."></figure><p class="stuck">Your blocks may sit in other places. That doesn’t change the answers.</p></div></li>
+
+<li><div><h3>Try to beat it yourself</h3><p>In Make, type <code>15</code> desks, <code>0</code> chairs and <code>35</code> lamps.</p>
+<p class="see">Profit is $3,750.00. Used is 190 wood, 115 labor and 80 finishing, so there is a little of everything left.</p><p>Try a few plans of your own. Can you earn more without using more than there is? When you have had enough, type 15, 0 and 35 again.</p></div></li>
+
+<li><div><h3>Say what the best plan means</h3><p>Choose <b>Solve</b> on the toolbar, then click the title of Profit. A lime block called <b>Best plan</b> appears. It has three parts:</p>
+<ul><li><b>Goal:</b> leave it on <b>Largest</b> and <b>Profit</b>.</li><li><b>Change:</b> open <b>+ Another block</b> and choose <b>Make</b>. These are the numbers Solve may choose.</li><li><b>Limits:</b> type this and press Tab:</li></ul>
+<pre><code>Used &lt;= Available</code></pre><p class="see">It says “3 limits: Wood, Labor, Finishing”. One line covers all three, because the rows match by name.</p>
+<p class="stuck">If you press Enter instead, an empty limit appears. You can leave it empty, or take it out with its <b>×</b>.</p><figure><img src="pictures/mix-setup.png" width="558" height="396" alt="The Best plan block, not solved yet. The goal is the largest Profit, it may change Make, and the limit is Used at most Available."></figure></div></li>
+
+<li><div><h3>Solve</h3><p>Press <b>Solve</b>.</p>
+<p class="see">The best plan is 16 desks, no chairs and 36 lamps, for a profit of $3,920.00. The numbers are in Make, tinted green.</p><figure><a href="pictures/mix-solved.png"><img src="pictures/mix-solved.png" width="1240" height="960" alt="The solved workspace. Make holds 16, 0 and 36, Profit is 3,920 dollars, and Best plan lists each limit with what one more is worth."></a></figure><p>No other plan within these limits earns more. <b>Undo</b> would put your own numbers back.</p></div></li>
+
+<li><div><h3>Read what one more is worth</h3><p>Look at the last column of the lime block.</p>
+<ul><li><b>Labor:</b> all used. One more hour is worth $26.00.</li><li><b>Wood:</b> all used. One more is worth $4.00.</li><li><b>Finishing:</b> 56 hours are left, so one more is worth $0.00.</li></ul>
+<p>Below that, it says why there are no chairs: each one would have to earn at least $36.00 more, $76.00 in all.</p></div></li>
+
+<li><div><h3>Check the $26 for yourself</h3><p>In Available, change Labor from 120 to <code>121</code>. The block now says <b>Out of date</b>, because your numbers never change by themselves. Press <b>Solve again</b>.</p>
+<p class="see">Profit is $3,946.00, which is $26 more. The new plan is 15.8 desks and 36.8 lamps.</p><p>Part of a desk is fine for a weekly rate. When it isn’t, choose <b>Whole numbers</b> beside Make.</p>
+<p>Change Labor back to <code>120</code> and solve again.</p></div></li>
+
+<li><div><h3>Keep your work</h3><p>Choose <b>File</b>, then <b>Download ScottBlocks file</b>. You can hand that file in, or open it later on any computer.</p></div></li>
+</ol>
+</section>
+
+<section class="band desk"><div class="ask"><h2>Questions to assign</h2>
+<ol style="margin-top:14px;padding-left:24px"><li>A chair uses 6 wood and 2 hours of labor. Use what one more of each is worth to work out the $76.</li>
+<li>Someone offers an extra hour of labor for $30. Should the workshop take it? What about an extra hour of finishing for $1?</li>
+<li>Lamps earn less than desks. Why does the best plan make more than twice as many of them?</li></ol></div>
+<p style="margin-top:28px">The app has this problem ready made. Choose <b>File</b>, <b>Examples library</b>, then <b>Product mix</b>.</p>
+<p><a href="when-things-change.html">Next: When things change</a></p></section>
+<script src="copy.js"></script>
+</body></html>

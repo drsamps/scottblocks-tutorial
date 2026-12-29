@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Which projects to fund lesson</title>
+<meta name="description" content="A ScottBlocks lesson: choose the projects worth the most within two years of budget, when some depend on others.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="lesson">
+<header class="top"><b>ScottBlocks</b><a href="index.html">Overview</a><a href="index.html#best">Finding the best plan</a></header>
+
+<section class="band desk">
+<h1>Which projects to fund</h1>
+<p class="lead">Eight projects, and money for only some of them. You will choose the ones worth the most together, and add rules about which can go with which.</p>
+<p class="go"><a href="app/index.html" target="_blank">Open ScottBlocks in a new tab</a></p>
+<p>Do <a href="product-mix.html">The best product mix</a> first. Money is in thousands of dollars.</p>
+</section>
+
+<section class="band">
+<ol class="steps">
+<li><div><h3>Start with a guess</h3><p>Choose <b>File</b>, then <b>New blank</b>. Copy this table and paste it straight away.</p>
+<table id="pick"><tr><th></th><th>Pick</th></tr><tr><td>Website</td><td>1</td></tr><tr><td>Store</td><td>0</td></tr><tr><td>App</td><td>0</td></tr><tr><td>Depot A</td><td>1</td></tr><tr><td>Depot B</td><td>0</td></tr><tr><td>Solar</td><td>0</td></tr><tr><td>Training</td><td>1</td></tr><tr><td>Van</td><td>0</td></tr></table>
+<p><button data-copy="pick">Copy pick</button></p><p>In Pick, 1 means do it and 0 means don’t.</p></div></li>
+
+<li><div><h3>Add what each project is worth</h3><p>Copy, click an empty place and paste.</p>
+<table id="worth"><tr><th></th><th>Worth</th></tr><tr><td>Website</td><td>30</td></tr><tr><td>Store</td><td>64</td></tr><tr><td>App</td><td>42</td></tr><tr><td>Depot A</td><td>95</td></tr><tr><td>Depot B</td><td>58</td></tr><tr><td>Solar</td><td>36</td></tr><tr><td>Training</td><td>22</td></tr><tr><td>Van</td><td>34</td></tr></table>
+<p><button data-copy="worth">Copy worth</button></p></div></li>
+
+<li><div><h3>Add what each one costs</h3><p>Paste this, and name it <code>Costs</code>. Each project is paid for over two years.</p>
+<table id="years"><tr><th></th><th>Year 1</th><th>Year 2</th></tr><tr><td>Website</td><td>20</td><td>5</td></tr><tr><td>Store</td><td>25</td><td>20</td></tr><tr><td>App</td><td>15</td><td>20</td></tr><tr><td>Depot A</td><td>50</td><td>30</td></tr><tr><td>Depot B</td><td>30</td><td>15</td></tr><tr><td>Solar</td><td>25</td><td>5</td></tr><tr><td>Training</td><td>8</td><td>8</td></tr><tr><td>Van</td><td>18</td><td>6</td></tr></table>
+<p><button data-copy="years">Copy years</button></p></div></li>
+
+<li><div><h3>Add the budget</h3><p>Copy, click an empty place and paste.</p>
+<table id="budget"><tr><th></th><th>Budget</th></tr><tr><td>Year 1</td><td>100</td></tr><tr><td>Year 2</td><td>70</td></tr></table>
+<p><button data-copy="budget">Copy budget</button></p></div></li>
+
+<li><div><h3>Work out the totals</h3><p>Choose <b>Block</b>, drag a box on an empty place, and name it <code>Total</code>:</p>
+<pre><code>SUM(Pick * Worth)</code></pre><p>Make another, named <code>Spent</code>:</p>
+<pre><code>COLSUM(Pick * Costs)</code></pre><p class="see">The guess is worth 147, and spends 78 in Year 1 and 43 in Year 2.</p></div></li>
+
+<li><div><h3>Solve with yes or no</h3><p>Choose <b>Solve</b>, then click the title of Total. Under <b>Change</b>, choose <b>Pick</b>. Beside it, change <b>Any amount</b> to <b>Yes or no</b>. Then type this limit:</p>
+<pre><code>Spent &lt;= Budget</code></pre><p>Press <b>Solve</b>.</p>
+<p class="see">A total worth of 220: Store, App, Depot B, Training and Van.</p><figure><a href="pictures/projects-first.png"><img src="pictures/projects-first.png" width="954" height="1064" alt="The solved workspace. Pick has a 1 beside Store, App, Depot B, Training and Van, and Total is 220."></a></figure></div></li>
+
+<li><div><h3>Add a rule</h3><p>There is a problem. Store is an online store, and it can’t open without Website. Choose <b>Change the problem</b>, then <b>+ Another limit</b>:</p>
+<pre><code>Pick[Store] &lt;= Pick[Website]</code></pre><p>If Website is 0, Store has to be 0 too. Press <b>Solve</b>.</p>
+<p class="see">216: Website, Store, App, Depot B and Training. The rule costs 4.</p></div></li>
+
+<li><div><h3>Add another</h3><p>Only one depot can be built. Add this limit the same way, and solve:</p>
+<pre><code>Pick[Depot A] + Pick[Depot B] &lt;= 1</code></pre><p class="see">Still 216. This plan had only one depot already, but now it can never have two.</p><figure><img src="pictures/projects-rules.png" width="558" height="449" alt="Best plan with both rules. The total is 216, and one more thousand in either year is worth 0."></figure></div></li>
+
+<li><div><h3>Ask for a little more money</h3><p>One more thousand in Year 1 is worth 0. Is more money no use, then? In Budget, change Year 1 to <code>101</code> and solve again.</p>
+<p class="see">Still 216.</p><p>Now change it to <code>108</code> and solve again.</p>
+<p class="see">228. There is now enough for Van in place of Training.</p><p>With yes or no, worth comes in jumps. “One more is worth 0” doesn’t mean that eight more is. Change Year 1 back to <code>100</code> and solve again.</p></div></li>
+
+<li><div><h3>See why yes or no matters</h3><p>Choose <b>Change the problem</b>. Change <b>Yes or no</b> back to <b>Any amount</b>. Then add one more limit, so that nothing is picked twice, and solve:</p>
+<pre><code>Pick &lt;= 1</code></pre><p class="see">219.78, which looks better than 216. But Van is 0.111…, a ninth of a van.</p><figure><img src="pictures/projects-part.png" width="228" height="312" alt="Pick after solving with any amount. Van holds 0.111, a ninth of a van."></figure><p>Nobody can buy that, so choose <b>Undo</b> until <b>Yes or no</b> is back.</p></div></li>
+
+<li><div><h3>Keep your work</h3><p>Choose <b>File</b>, then <b>Download ScottBlocks file</b>. You can hand that file in, or open it later on any computer.</p></div></li>
+</ol>
+</section>
+
+<section class="band desk"><div class="ask"><h2>Questions to assign</h2>
+<ol style="margin-top:14px;padding-left:24px"><li>The rule about Store costs 4. Which project left the plan to make room for Website?</li>
+<li>Is a thousand dollars really worth nothing to this company? How would you explain the 0 to a manager?</li>
+<li>Write a limit that says “do at least one of Solar and Van”. What does it cost?</li></ol></div>
+<p style="margin-top:28px">The app has this problem ready made. Choose <b>File</b>, <b>Examples library</b>, then <b>Choosing projects</b>.</p>
+<p><a href="index.html#best">Back to the overview</a></p></section>
+<script src="copy.js"></script>
+</body></html>

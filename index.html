@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>ScottBlocks for teaching analytics</title>
-<meta name="description" content="Supply chain examples and short lessons for professors who teach data analytics: reorder points, forecasts, a bill of materials and a control chart, built as dataflows students can read.">
+<meta name="description" content="Supply chain examples and short lessons for professors who teach data analytics: reorder points, forecasts, a bill of materials, a control chart and optimization, built as dataflows students can read.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header class="top"><b>ScottBlocks</b><a href="#examples">Examples</a><a href="#lessons">Lessons</a><a href="#course">For your course</a></header>
+<header class="top"><b>ScottBlocks</b><a href="#examples">Examples</a><a href="#best">Best plan</a><a href="#lessons">Lessons</a><a href="#course">For your course</a></header>
 
 <section class="band desk">
 <h1>Analytics your students can see and follow</h1>
@@ -77,7 +77,31 @@
 </div></article>
 </section>
 
-<section class="band">
+<section class="band" id="best">
+<h2>Finding the best plan</h2>
+<p class="lead">What should we make? Where should we ship from? Which projects fit the budget? Students set the problem up in ordinary blocks and try their own numbers. Then a <b>Solve</b> block finds the best plan there is. It does what Excel’s Solver does for linear and whole-number problems.</p>
+<p><button data-film="app/help/finding-the-best-plan.gif" data-says="Trial numbers are typed in Make and Profit follows. Then Solve is pressed, and the best plan appears: 16 desks, no chairs and 36 lamps for $3,920.">▶ Watch how (18 seconds)</button></p>
+<article class="case">
+<h2>Product mix: 16 desks, no chairs, 36 lamps</h2>
+<ul class="flow"><li class="d">Make</li><li class="f">Used</li><li class="f">Profit</li><li class="s">Best mix $3,920</li></ul>
+<figure><a href="pictures/case-plan.png"><img loading="lazy" src="pictures/case-plan.png" width="1198" height="552" alt="Blocks for what to make, what each product earns and needs, and what is available. A lime Solve block gives a profit of 3,920 dollars, and says one more hour of labor is worth 26 dollars."></a>
+<figcaption>The first guess earned $2,700. The best plan earns $3,920, and one more hour of labor would add $26.</figcaption></figure>
+<div class="two">
+<div><h3>What students learn</h3><p>Choices, a goal and limits, and then what the answer means: shadow prices, slack, reduced cost, and which limits conflict when nothing works. The app uses plain words first, and gives the textbook ones under <b>More</b>.</p></div>
+<div><h3>Compared with a spreadsheet</h3><p>One limit, <code>Used &lt;= Available</code>, covers every resource by name. What one more is worth sits beside the plan, not in a separate report.</p></div>
+<div class="ask"><h3>A question to assign</h3><p>A chair earns $40. Why would it have to earn $76 before the workshop should make one?</p><p><a href="product-mix.html">Build this one step by step</a></p></div>
+</div></article>
+<h2 style="margin-top:clamp(48px,7vw,92px)">Four lessons on finding the best plan</h2>
+<p class="lead">Take them in order. The first shows how to use a Solve block.</p>
+<div class="two">
+<div><h3><a href="product-mix.html">1. The best product mix</a></h3><p>Set up a problem, solve it, and check by hand what one more hour is worth.</p></div>
+<div><h3><a href="when-things-change.html">2. When things change</a></h3><p>Your own plan against the best one, more labor, and promises that can’t all be kept.</p></div>
+<div><h3><a href="shipping-plan.html">3. The cheapest way to ship</a></h3><p>Eight shipments chosen at once, and what one more box costs or saves.</p></div>
+<div><h3><a href="choosing-projects.html">4. Which projects to fund</a></h3><p>Yes-or-no choices, rules between projects, and why worth comes in jumps.</p></div>
+</div>
+</section>
+
+<section class="band desk">
 <h2>Three ideas do most of the work</h2>
 <div class="two" style="margin-top:24px">
 <div><h3>Blocks have names</h3><p>Formulas use them, so <code>Units * Price</code> can be read aloud. There is nothing to copy down.</p></div>
@@ -86,8 +110,8 @@
 </div>
 </section>
 
-<section class="band desk" id="lessons">
-<h2>Lessons</h2>
+<section class="band" id="lessons">
+<h2>Lessons on dataflows</h2>
 <p class="lead">Start with the warm-up. After that, take the others in any order. Each one ends with something the student made and questions to assign.</p>
 <div class="two">
 <div><h3><a href="first-blocks.html">Warm-up: your first blocks</a></h3><p>Units, prices and revenue, and what happens when a price is missing.</p></div>
@@ -98,15 +122,16 @@
 </div>
 </section>
 
-<section class="band" id="course">
+<section class="band desk" id="course">
 <h2>For your course</h2>
 <div class="two" style="margin-top:24px">
 <div><h3>Nothing to install</h3><p>It runs in a web browser, best on a laptop or larger screen. There is no account to make.</p></div>
 <div><h3>Work stays with the student</h3><p>It is saved in their own browser. To keep it, move it or hand it in, they choose <b>File</b>, then <b>Download ScottBlocks file</b>.</p></div>
 <div><h3>Excel in and out</h3><p>Excel and CSV files bring in values. Exporting to Excel gives working formulas where Excel can match them.</p></div>
-<div><h3>More examples</h3><p>The library has 15, including loan approval, break-even price, grading a class and an expense review.</p></div>
+<div><h3>More examples</h3><p>The library has 19, including loan approval, break-even price, grading a class and an expense review.</p></div>
 <div><h3>What this copy leaves out</h3><p>AI blocks, sharing and databases need a server, so they don't run here.</p></div>
 <div><h3>It is an early version</h3><p>ScottBlocks is rebuilt from a 1990 Pascal program, and it is still changing. Try an assignment yourself before you give it to a class.</p></div>
 </div>
 </section>
+<script src="copy.js"></script>
 </body></html>

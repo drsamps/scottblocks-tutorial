@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>When things change lesson</title>
+<meta name="description" content="A ScottBlocks lesson: compare your own plan with the best one, see how far a shadow price holds, and find out which limits conflict.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="lesson">
+<header class="top"><b>ScottBlocks</b><a href="index.html">Overview</a><a href="index.html#best">Finding the best plan</a></header>
+
+<section class="band desk">
+<h1>When things change</h1>
+<p class="lead">The best plan is only best for today’s numbers. You will try your own plan against it, change what there is, and ask for more than is possible.</p>
+<p class="go"><a href="app/index.html" target="_blank">Open ScottBlocks in a new tab</a></p>
+<p>Do <a href="product-mix.html">The best product mix</a> first, since this uses the same workshop.</p>
+</section>
+
+<section class="band">
+<ol class="steps">
+<li><div><h3>Open the workshop</h3><p>Choose <b>File</b>, <b>Examples library</b>, then <b>Product mix</b>. In the lime block, <b>Best mix</b>, press <b>Solve</b>.</p>
+<p class="see">16 desks, no chairs and 36 lamps, for $3,920.00.</p></div></li>
+
+<li><div><h3>Try your own plan</h3><p>Suppose you can’t sell that many lamps. In Make, change Lamps from 36 to <code>29</code>.</p>
+<p class="see">Your numbers give $3,500.00, $420.00 below the best.</p><figure><a href="pictures/change-typed.png"><img src="pictures/change-typed.png" width="988" height="458" alt="Lamps is 29 in Make, with a red corner that marks it as typed over. Best mix says the plan is 420 dollars below the best."></a></figure><p>So that is the price of your plan. Press <b>Put the best plan back</b>.</p></div></li>
+
+<li><div><h3>Change what there is</h3><p>Someone can work ten more hours. In Available, change Labor from 120 to <code>130</code>.</p>
+<p class="see">The lime block says <b>Out of date</b>, and Make stays as it was.</p><figure><img src="pictures/change-late.png" width="463" height="302" alt="Best mix says Out of date, because Available changed. Labor shows 120 used of 130."></figure><p>Press <b>Solve again</b>.</p>
+<p class="see">14 desks and 44 lamps, for $4,180.00. That is $260 more: ten hours at $26 each.</p></div></li>
+
+<li><div><h3>See how far that goes</h3><p>In the lime block, choose <b>More</b>.</p>
+<p class="see">One more hour is worth $26.00, from 75 to 200 hours.</p><figure><img src="pictures/change-more.png" width="463" height="476" alt="With More open, Best mix says how far each worth holds, and gives the textbook words: shadow price, binding, slack and reduced cost."></figure><p>Go past the end of that range. Change Labor to <code>210</code> and solve again.</p>
+<p class="see">100 lamps and nothing else, for $6,000.00. Ten hours are left over, and one more is worth $0.00.</p><p>Wood is now what holds you back. Choose <b>Less</b>, change Labor back to <code>120</code>, and solve again.</p></div></li>
+
+<li><div><h3>Promise too much</h3><p>A customer wants at least 20 desks and 10 chairs. Choose <b>Change the problem</b>, then <b>+ Another limit</b>, and type:</p>
+<pre><code>Make[Desks] &gt;= 20</code></pre><p>Choose <b>+ Another limit</b> again, and type:</p>
+<pre><code>Make[Chairs] &gt;= 10</code></pre><p>Press <b>Solve</b>.</p>
+<p class="see">No plan can meet every limit. The desks need 160 wood and the chairs need 60, but there is only 200. Your numbers were not changed.</p><figure><img src="pictures/change-none.png" width="463" height="590" alt="Best mix says no plan can meet every limit, and lists the three that conflict: at least 20 desks, at least 10 chairs, and the 200 wood there is."></figure></div></li>
+
+<li><div><h3>Loosen one promise</h3><p>The customer will take fewer chairs. Change the last limit to this, and solve:</p>
+<pre><code>Make[Chairs] &gt;= 5</code></pre><p class="see">20 desks, 5 chairs and 5 lamps, for $2,700.00.</p><figure><img src="pictures/change-promises.png" width="463" height="399" alt="The new answer is 2,700 dollars. One more promised desk would cost 130 dollars, and one more promised chair 140 dollars."></figure><p>Keeping both promises costs $1,220 of profit. The last column says what one more would cost: $130.00 for a desk, and $140.00 for a chair.</p></div></li>
+
+<li><div><h3>Keep your work</h3><p>Choose <b>File</b>, then <b>Download ScottBlocks file</b>. You can hand that file in, or open it later on any computer.</p></div></li>
+</ol>
+</section>
+
+<section class="band desk"><div class="ask"><h2>Questions to assign</h2>
+<ol style="margin-top:14px;padding-left:24px"><li>With 120 hours of labor, what is the most the workshop should pay for 40 more hours? What is the most for 100 more?</li>
+<li>Two promises cost $1,220 together. How would you find out what each one costs alone?</li>
+<li>Which would you try to change first: the customer’s order, the wood, or the labor? What in the lime block tells you?</li></ol></div>
+<p style="margin-top:28px"><a href="shipping-plan.html">Next: The cheapest way to ship</a></p></section>
+<script src="copy.js"></script>
+</body></html>

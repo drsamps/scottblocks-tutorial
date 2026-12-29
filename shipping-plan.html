@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The cheapest way to ship lesson</title>
+<meta name="description" content="A ScottBlocks lesson: choose eight shipments at once so that every store is supplied at the lowest cost.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="lesson">
+<header class="top"><b>ScottBlocks</b><a href="index.html">Overview</a><a href="index.html#best">Finding the best plan</a></header>
+
+<section class="band desk">
+<h1>The cheapest way to ship</h1>
+<p class="lead">Two warehouses supply four stores. You will choose all eight shipments at once, at the lowest cost.</p>
+<p class="go"><a href="app/index.html" target="_blank">Open ScottBlocks in a new tab</a></p>
+<p>Do <a href="product-mix.html">The best product mix</a> first. It shows how to use a Solve block.</p>
+</section>
+
+<section class="band">
+<ol class="steps">
+<li><div><h3>Start with a guess</h3><p>Choose <b>File</b>, then <b>New blank</b>. Copy this table and paste it straight away. Then change its <b>Name</b> from Pasted to <code>Ship</code>.</p>
+<table id="ship"><tr><th></th><th>Provo</th><th>Boise</th><th>Reno</th><th>Mesa</th></tr><tr><td>Ogden</td><td>60</td><td>50</td><td>45</td><td>75</td></tr><tr><td>Tempe</td><td>60</td><td>50</td><td>45</td><td>75</td></tr></table>
+<p><button data-copy="ship">Copy ship</button></p><p>Each warehouse sends half of what every store needs.</p></div></li>
+
+<li><div><h3>Add the costs</h3><p>Copy, click an empty place and paste. Name it <code>Cost each</code>.</p>
+<table id="costs"><tr><th></th><th>Provo</th><th>Boise</th><th>Reno</th><th>Mesa</th></tr><tr><td>Ogden</td><td>$3</td><td>$5</td><td>$8</td><td>$9</td></tr><tr><td>Tempe</td><td>$9</td><td>$12</td><td>$10</td><td>$2</td></tr></table>
+<p><button data-copy="costs">Copy costs</button></p><p>Sending one box from Ogden to Provo costs $3.</p></div></li>
+
+<li><div><h3>Add what there is, and what is needed</h3><p>Paste these two in the same way. Their names come with them.</p>
+<table id="supply"><tr><th></th><th>Supply</th></tr><tr><td>Ogden</td><td>300</td></tr><tr><td>Tempe</td><td>250</td></tr></table>
+<p><button data-copy="supply">Copy supply</button></p>
+<table id="demand"><tr><th></th><th>Demand</th></tr><tr><td>Provo</td><td>120</td></tr><tr><td>Boise</td><td>100</td></tr><tr><td>Reno</td><td>90</td></tr><tr><td>Mesa</td><td>150</td></tr></table>
+<p><button data-copy="demand">Copy demand</button></p></div></li>
+
+<li><div><h3>Work out the cost</h3><p>Choose <b>Block</b>, drag a box on an empty place, and name it <code>Cost</code>:</p>
+<pre><code>SUM(Ship * Cost each)</code></pre><p>Show it in dollars: <b>Block options</b>, <b>Numbers and totals</b>, then <b>Dollars</b> beside <b>Numbers</b>.</p>
+<p class="see">The guess costs $3,205.00.</p></div></li>
+
+<li><div><h3>Set it up</h3><p>Choose <b>Solve</b>, then click the title of Cost. This time the goal is the <b>Smallest</b>. Under <b>Change</b>, open <b>+ Another block</b> and choose <b>Ship</b>.</p>
+<p>No warehouse can send more than it has. Type this limit:</p>
+<pre><code>ROWSUM(Ship) &lt;= Supply</code></pre><p>Every store must get what it needs. Choose <b>+ Another limit</b>, type this and press Tab:</p>
+<pre><code>COLSUM(Ship) &gt;= Demand</code></pre><p class="see">“2 limits: Ogden, Tempe”, then “4 limits: Provo, Boise, Reno and more”.</p><p>ROWSUM adds across each row, for what leaves a warehouse. COLSUM adds down each column, for what reaches a store.</p>
+<figure><img src="pictures/ship-setup.png" width="558" height="454" alt="Best plan, not solved yet: the smallest Cost, changing Ship, with a limit on what each warehouse sends and one on what each store gets."></figure></div></li>
+
+<li><div><h3>Solve</h3><p>Press <b>Solve</b>.</p>
+<p class="see">The cheapest plan costs $1,900.00. Ogden sends 120 to Provo, 100 to Boise and 80 to Reno. Tempe sends 10 to Reno and 150 to Mesa.</p><figure><a href="pictures/ship-solved.png"><img src="pictures/ship-solved.png" width="1300" height="960" alt="The solved shipping plan. Ship is tinted green, Cost is 1,900 dollars, and Best plan lists six limits."></a></figure></div></li>
+
+<li><div><h3>Read saves and costs</h3><p>For a cost, the last column says <b>saves</b> or <b>costs</b>.</p>
+<ul><li><b>One more box in Ogden</b> saves $2.00, because Ogden has none left.</li><li><b>One more in Tempe</b> is worth $0.00. It has 90 left.</li><li><b>One more needed in Provo</b> costs $5.00.</li><li><b>One more needed in Reno</b> costs $10.00.</li></ul></div></li>
+
+<li><div><h3>Check the $5</h3><p>In Demand, change Provo from 120 to <code>121</code>, and solve again.</p>
+<p class="see">Cost is $1,905.00, which is $5 more.</p><p>But sending a box to Provo costs only $3. Where does the other $2 come from? Change Provo back to <code>120</code> and solve again.</p></div></li>
+
+<li><div><h3>Keep your work</h3><p>Choose <b>File</b>, then <b>Download ScottBlocks file</b>. You can hand that file in, or open it later on any computer.</p></div></li>
+</ol>
+</section>
+
+<section class="band desk"><div class="ask"><h2>Questions to assign</h2>
+<ol style="margin-top:14px;padding-left:24px"><li>The next box for Provo costs $3 to send, yet it adds $5. Which other shipments have to change, and what do they add?</li>
+<li>Reno is supplied by both warehouses. Why isn’t it all sent from Ogden, which is cheaper?</li>
+<li>The company could rent space for 20 more boxes in one warehouse. Which one, and what is it worth? Look under <b>More</b> before you answer.</li></ol></div>
+<p style="margin-top:28px">The app has this problem ready made. Choose <b>File</b>, <b>Examples library</b>, then <b>Shipping plan</b>.</p>
+<p><a href="choosing-projects.html">Next: Which projects to fund</a></p></section>
+<script src="copy.js"></script>
+</body></html>

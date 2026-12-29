@@ -62,7 +62,7 @@
 <p class="see">449.1, 449.4, 448.8, 449.5 and 448.3. All five legs are short, so it wasn’t one bad cut.</p></div></li>
 
 <li><div><h3>Ask if the saw is good enough</h3><p>The limits came from the saw. The <b>tolerance</b> comes from the customer, who accepts legs within 2 mm of 450.</p>
-<p>Make a small block named <code>Tolerance</code>, type <code>2</code> in its cell, and choose <b>Add slider</b>. Then make a small block named <code>Cpk</code>:</p>
+<p>Make a small block named <code>Tolerance</code>, type <code>2</code> in its cell, click its title, open <b>Block options</b>, then <b>Numbers and totals</b>, and choose <b>Add slider</b>. Then make a small block named <code>Cpk</code>:</p>
 <pre><code>(Tolerance - ABS(Center - 450)) / (3 * Rbar / 2.326)</code></pre>
 <p>Cpk compares the room inside the tolerance with how much the saw varies. Dividing Rbar by 2.326 gives the standard deviation, for samples of five.</p>
 <p class="see">Cpk 1.11. Many customers ask for at least 1.33.</p>
@@ -84,4 +84,5 @@
 <li>Sample 2 has the widest range, 2.6, but its average looks ordinary. What could this chart miss, and what would you draw to catch it?</li></ol></div>
 <p style="margin-top:28px">The app has a finished version. Choose <b>File</b>, <b>Examples library</b>, then <b>Control chart</b>.</p>
 <p><a href="index.html">Back to the overview</a></p></section>
+<script src="copy.js"></script>
 </body></html>

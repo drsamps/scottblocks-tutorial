@@ -33,7 +33,7 @@
 <p class="see">Year 1 Q2: 319, and so on to Year 5 Q4: 485. The first row says "no 0 in Demand", because nothing came before it. ScottBlocks shows the gap and doesn’t count it as zero.</p></div></li>
 
 <li><div><h3>Forecast 2: smoothing</h3><p>Smoothing moves the last forecast part of the way toward what really sold. Alpha says how far.</p>
-<p>Make a small block, one cell in size. Name it <code>Alpha</code>, and type <code>0.5</code> in its cell. Click its title, then choose <b>Add slider</b>. Then make a block named <code>Smoothing</code>:</p>
+<p>Make a small block, one cell in size. Name it <code>Alpha</code>, and type <code>0.5</code> in its cell. Click its title, open <b>Block options</b>, then <b>Numbers and totals</b>, and choose <b>Add slider</b>. Then make a block named <code>Smoothing</code>:</p>
 <pre><code>IF(Demand[Quarter] = 2, Last quarter, Alpha * Last quarter + (1 - Alpha) * Previous)</code></pre>
 <p><code>Previous</code> is the answer in the row above.</p>
 <p class="see">Year 1 Q3: 372, and so on to Year 5 Q4: 507.1.</p>
@@ -89,4 +89,5 @@
 <li>What could happen in the business that would make 541 a bad forecast? Would any of the four methods notice?</li></ol></div>
 <p style="margin-top:28px">The app has a fuller version with a fifth method, a four-quarter average. Choose <b>File</b>, <b>Examples library</b>, then <b>Comparing forecasts</b>.</p>
 <p><a href="bill-of-materials.html">Next: Bill of materials</a></p></section>
+<script src="copy.js"></script>
 </body></html>
