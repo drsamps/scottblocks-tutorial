@@ -37,8 +37,8 @@
 
 <li><div><h3>Set it up</h3><p>Choose <b>Solve</b>, then click the title of Cost. This time the goal is the <b>Smallest</b>. Under <b>Change</b>, open <b>+ Another block</b> and choose <b>Ship</b>.</p>
 <p>No warehouse can send more than it has. Type this limit:</p>
-<pre><code>ROWSUM(Ship) &lt;= Supply</code></pre><p>Every store must get what it needs. Choose <b>+ Another limit</b>, type this and press Tab:</p>
-<pre><code>COLSUM(Ship) &gt;= Demand</code></pre><p class="see">“2 limits: Ogden, Tempe”, then “4 limits: Provo, Boise, Reno and more”.</p><p>ROWSUM adds across each row, for what leaves a warehouse. COLSUM adds down each column, for what reaches a store.</p>
+<pre><code>BYROW(SUM(Ship)) &lt;= Supply</code></pre><p>Every store must get what it needs. Choose <b>+ Another limit</b>, type this and press Tab:</p>
+<pre><code>BYCOL(SUM(Ship)) &gt;= Demand</code></pre><p class="see">“2 limits: Ogden, Tempe”, then “4 limits: Provo, Boise, Reno and more”.</p><p>BYROW gives a total for each row, for what leaves a warehouse. BYCOL gives one for each column, for what reaches a store.</p>
 <figure><img src="pictures/ship-setup.png" width="558" height="454" alt="Best plan, not solved yet: the smallest Cost, changing Ship, with a limit on what each warehouse sends and one on what each store gets."></figure></div></li>
 
 <li><div><h3>Solve</h3><p>Press <b>Solve</b>.</p>

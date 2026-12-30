@@ -35,7 +35,7 @@
 
 <li><div><h3>Work out the totals</h3><p>Choose <b>Block</b>, drag a box on an empty place, and name it <code>Total</code>:</p>
 <pre><code>SUM(Pick * Worth)</code></pre><p>Make another, named <code>Spent</code>:</p>
-<pre><code>COLSUM(Pick * Costs)</code></pre><p class="see">The guess is worth 147, and spends 78 in Year 1 and 43 in Year 2.</p></div></li>
+<pre><code>BYCOL(SUM(Pick * Costs))</code></pre><p class="see">The guess is worth 147, and spends 78 in Year 1 and 43 in Year 2.</p></div></li>
 
 <li><div><h3>Solve with yes or no</h3><p>Choose <b>Solve</b>, then click the title of Total. Under <b>Change</b>, choose <b>Pick</b>. Beside it, change <b>Any amount</b> to <b>Yes or no</b>. Then type this limit:</p>
 <pre><code>Spent &lt;= Budget</code></pre><p>Press <b>Solve</b>.</p>

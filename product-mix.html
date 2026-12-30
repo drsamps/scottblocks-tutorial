@@ -39,7 +39,7 @@
 <p class="see">Your guess earns $2,700.00.</p><p class="stuck">If the block you had before changes instead, your drag didn’t make a new one. Choose <b>Undo</b> until it is back, and start the drag on the dots, away from other blocks.</p></div></li>
 
 <li><div><h3>Work out what you use</h3><p>Make another block the same way. Name it <code>Used</code>:</p>
-<pre><code>COLSUM(Make * Needs)</code></pre><p class="see">Wood 180, Labor 90 and Finishing 80. COLSUM adds down each column, so there is one total for each thing you use up.</p><figure><img src="pictures/mix-blocks.png" width="1240" height="960" alt="Six blocks: Make, Profit each, Needs, Available, Profit at 2,700 dollars, and Used."></figure><p class="stuck">Your blocks may sit in other places. That doesn’t change the answers.</p></div></li>
+<pre><code>BYCOL(SUM(Make * Needs))</code></pre><p class="see">Wood 180, Labor 90 and Finishing 80. BYCOL works out what is inside it once for each column, so there is one total for each thing you use up.</p><figure><img src="pictures/mix-blocks.png" width="1240" height="960" alt="Six blocks: Make, Profit each, Needs, Available, Profit at 2,700 dollars, and Used."></figure><p class="stuck">Your blocks may sit in other places. That doesn’t change the answers.</p></div></li>
 
 <li><div><h3>Try to beat it yourself</h3><p>In Make, type <code>15</code> desks, <code>0</code> chairs and <code>35</code> lamps.</p>
 <p class="see">Profit is $3,750.00. Used is 190 wood, 115 labor and 80 finishing, so there is a little of everything left.</p><p>Try a few plans of your own. Can you earn more without using more than there is? When you have had enough, type 15, 0 and 35 again.</p></div></li>
